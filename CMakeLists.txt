@@ -25,13 +25,16 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/render)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/util)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/lib/stb)
 
-file(GLOB_RECURSE SOURCES "src/*.cpp")
-file(GLOB_RECURSE HEADERS 
-    "src/*.hpp" 
+file(GLOB_RECURSE SOURCES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "src/*.cpp")
+file(GLOB_RECURSE HEADERS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}"
+    "src/*.hpp"
     "src/*.h"
-    "include/*.h" 
+    "include/*.h"
     "include/*.hpp"
 )
+
+source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/src" PREFIX "Sources" FILES ${SOURCES})
+source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" PREFIX "Headers" FILES ${HEADERS})
 
 message(STATUS "Source files: ${SOURCES}")
 
@@ -42,7 +45,7 @@ add_executable(CrossCraftWebPP ${SOURCES} ${HEADERS})
 
 if(EMSCRIPTEN)
     add_compile_options(-sUSE_ZLIB=1)
-    target_link_libraries(CrossCraftWebPP PRIVATE 
+    target_link_libraries(CrossCraftWebPP PRIVATE
         glfw
         websocket.js
         stb_vorbis
@@ -64,7 +67,7 @@ if(EMSCRIPTEN)
     elseif(DEBUG_MODE EQUAL 2)
         set(OPTIM_FLAGS "\
             -O2 \
-            -flto \
+            -g3 \
             -msimd128 \
             -gline-tables-only \
             -sASSERTIONS=1 \
@@ -73,18 +76,21 @@ if(EMSCRIPTEN)
     else()
         set(OPTIM_FLAGS "-O3 -flto -msimd128")
     endif()
+    
 
-    set_target_properties(CrossCraftWebPP PROPERTIES 
+    set_target_properties(CrossCraftWebPP PROPERTIES
         COMPILE_FLAGS "-sUSE_ZLIB=1 ${OPTIM_FLAGS}"
         LINK_FLAGS "\
             -s WASM=1 \
             -s USE_GLFW=3 \
-            -s FULL_ES2=1 \
+            -s MIN_WEBGL_VERSION=2 \ 
+            -s FULL_ES3 \
             -s ALLOW_MEMORY_GROWTH=1 \
             -s MAXIMUM_MEMORY=4GB \
             -s ASYNCIFY=1 \
-            -s ASYNCIFY_IGNORE_INDIRECT=0 \
             -s ASYNCIFY_STACK_SIZE=2097152 \
+            -s ALLOW_TABLE_GROWTH=1 \
+            -s RESERVED_FUNCTION_POINTERS=64 \
             -s USE_ZLIB=1 \
             -s FETCH=1 \
             -s LEGACY_GL_EMULATION=0 \
@@ -93,7 +99,6 @@ if(EMSCRIPTEN)
             -s MAX_WEBGL_VERSION=2 \
             -s EXPORTED_FUNCTIONS=['_main','_setAppletParams','_startApplet','_testAsyncify','_setServerParams','_showCrashScreen'] \
             -s EXPORTED_RUNTIME_METHODS=['ccall','cwrap','intArrayFromString','UTF8ToString'] \
-            -s ASYNCIFY_REMOVE=[\"Chunk::*\",\"Tessellator::*\",\"LevelRenderer::*\",\"Frustum::*\",\"Tile::*\",\"Level::*\"] \
             -s ERROR_ON_UNDEFINED_SYMBOLS=0 \
             -s STACK_SIZE=8388608 \
             -s INITIAL_MEMORY=536870912 \
@@ -108,10 +113,10 @@ if(EMSCRIPTEN)
     )
     set_target_properties(CrossCraftWebPP PROPERTIES OUTPUT_NAME "${OUTPUT_NAME}")
     set_target_properties(CrossCraftWebPP PROPERTIES SUFFIX ".html")
-    
+
     set(TEXTURE_FILES
         terrain.png
-        char.png 
+        char.png
         rock.png
         rock2.png
         dirt.png
@@ -130,12 +135,63 @@ if(EMSCRIPTEN)
         mob/sheep.png
         mob/sheep_fur.png
     )
-    
+
     add_custom_command(TARGET CrossCraftWebPP POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/resources"
             "${CMAKE_CURRENT_BINARY_DIR}"
         COMMENT "Copying resources to build directory"
     )
+else()
+    # Сервер (обычный g++/clang++ под Linux/Windows)
+    find_package(CURL QUIET)
+    if(NOT CURL_FOUND)
+        include(FetchContent)
+        set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
+        set(BUILD_CURL_EXE OFF CACHE BOOL "" FORCE)
+        set(CURL_ENABLE_SSL ON CACHE BOOL "" FORCE)
 
+        if(WIN32)
+            set(CURL_USE_SCHANNEL ON CACHE BOOL "" FORCE)
+        else()
+            set(CURL_USE_OPENSSL ON CACHE BOOL "" FORCE)
+        endif()
+
+        FetchContent_Declare(
+            curl
+            URL https://github.com/curl/curl/releases/download/curl-8_7_1/curl-8.7.1.tar.gz
+            OVERRIDE_FIND_PACKAGE
+        )
+        FetchContent_MakeAvailable(curl)
+        find_package(CURL REQUIRED)
+    endif()
+
+    file(GLOB_RECURSE SERVER_SOURCES
+        "server/src/*.cpp"
+        "server/src/*.c"
+        "src/level/tile/*.cpp"
+        "src/level/levelgen/*.cpp"
+    )
+
+    add_executable(ReCraftServer ${SERVER_SOURCES})
+
+    target_include_directories(ReCraftServer PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/server/src
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/level
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/phys
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/util
+    )
+
+    target_link_libraries(ReCraftServer PRIVATE CURL::libcurl)
+    if(WIN32)
+        target_link_libraries(ReCraftServer PRIVATE ws2_32 crypt32)
+    else()
+        target_link_libraries(ReCraftServer PRIVATE pthread)
+    endif()
+
+    set(BIN_OUTPUT_DIR "${CMAKE_BINARY_DIR}/bin")
+    set_target_properties(ReCraftServer PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${BIN_OUTPUT_DIR}"
+    )
 endif()

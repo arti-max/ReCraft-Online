@@ -166,6 +166,7 @@ bool v4io::load(Level* level, const uint8_t* data, size_t length) {
         std::cout << "Level loaded: " << name << " (" << width << "x" << height << "x" << depth << ") spawned: " << std::endl;
         
         this->levelIO->cc->levelLoadProgress(100);
+        this->levelIO->cc->progressbar->complete();
         return true;
         
     } catch (const std::exception& e) {

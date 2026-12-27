@@ -15,12 +15,13 @@
 #include "mob/AnimalMob.hpp"
 #include "net/packet/BlockChangePacket.hpp"
 
+
 CrossCraft* CrossCraft::instance = nullptr;
 
-CrossCraft::CrossCraft(const char* canvas, int w, int h, bool fs) : 
-    width(w), 
-    height(h), 
-    fullscreen(fs), 
+CrossCraft::CrossCraft(const char* canvas, int w, int h, bool fs) :
+    width(w),
+    height(h),
+    fullscreen(fs),
     window(nullptr),
     textures()
 {
@@ -34,7 +35,7 @@ CrossCraft::CrossCraft(const char* canvas, int w, int h, bool fs) :
 
     textureEffects.push_back(new WaterTextureFX());
     textureEffects.push_back(new LavaTextureFX());
-    
+
     GC_add_roots(this, (char*)this + sizeof(*this));
 }
 
@@ -47,7 +48,7 @@ CrossCraft::~CrossCraft() {
         delete this->level;
     }
 }
- 
+
 void CrossCraft::destroy() {
     if (window) {
         glfwDestroyWindow(window);
@@ -123,12 +124,12 @@ void CrossCraft::init() {
             this->loadLevel(this->loadMapUser.c_str(), this->loadMapId);
         }
     } else {
-        this->connectionUrls.push_back("ws://" + this->serverAddress + ":" + std::to_string(this->serverPort));
+        this->levelGen->generateLevel(this->level, "temp", 16, 16, 16);
         
+        this->connectionUrls.push_back("ws://" + this->serverAddress + ":" + std::to_string(this->serverPort));
         this->connectionUrls.push_back("ws://" + this->serverAddress + "/ws/");
-
         this->currentUrlIndex = 0;
-        this->connectToServer();
+        // this->connectToServer();
     }
 
     this->levelRenderer = new LevelRenderer(this->level, this->textures);
@@ -153,7 +154,7 @@ void CrossCraft::init() {
     Keyboard::enableRepeatEvents(false);
 
     this->checkGlError("Post startup");
-    
+
 }
 
 void CrossCraft::setScreen(Screen* screen) {
@@ -204,22 +205,22 @@ void CrossCraft::releaseMouse() {
         }
     }
 }
- 
+
 void CrossCraft::stop() {
     this->running = false;
 }
 
 void CrossCraft::run() {
     if (this->userData != nullptr) {
-        Logger::logf(PREFIX_CC, "CrossCraft started! canvas=%s, size=%dx%d, user=%s\n", 
-            this->parent.c_str(), 
-            this->width, 
-            this->height, 
+        Logger::logf(PREFIX_CC, "CrossCraft started! canvas=%s, size=%dx%d, user=%s\n",
+            this->parent.c_str(),
+            this->width,
+            this->height,
             this->userData->username.c_str());
     } else {
-        Logger::logf(PREFIX_CC, "CrossCraft started! canvas=%s, size=%dx%d, guest mode\n", 
-            this->parent.c_str(), 
-            this->width, 
+        Logger::logf(PREFIX_CC, "CrossCraft started! canvas=%s, size=%dx%d, guest mode\n",
+            this->parent.c_str(),
+            this->width,
             this->height);
     }
     try {
@@ -229,18 +230,30 @@ void CrossCraft::run() {
         return;
     }
 
+    if (this->mpMode) {
+        this->canRender = false;
+        this->connectToServer();
+    }
+
     this->running = true;
     this->lastFpsTime = emscripten_get_now();
 
+#ifdef __EMSCRIPTEN__
     while (this->running) {
         this->mainLoop();
-
-#ifdef __EMSCRIPTEN__
         emscripten_sleep(0);
-#endif
     }
-
     this->destroy();
+#else
+    while (this->running) {
+        this->mainLoop();
+    }
+    this->destroy();
+#endif
+}
+
+bool CrossCraft::isRunning() {
+    return this->running;
 }
 
 void CrossCraft::mainLoop() {
@@ -263,7 +276,7 @@ void CrossCraft::mainLoop() {
             delete packet;
         }
     }
-    
+
     this->timer->advanceTime();
 
     for (int i = 0; i < this->timer->ticks; ++i) {
@@ -277,6 +290,8 @@ void CrossCraft::mainLoop() {
         this->render(this->timer->partialTicks);
         this->checkGlError("Post render");
     }
+    this->progressbar->render();
+    glfwSwapBuffers(window);
     ++this->frames;
     glfwPollEvents();
 
@@ -285,7 +300,7 @@ void CrossCraft::mainLoop() {
         this->fpsString = std::to_string(this->frames) + " fps, " + std::to_string(Chunk::updates) + " chunk updates";
         // Logger::logf(PREFIX_DEBUG, "%s\n", this->fpsString.c_str());
         Chunk::updates = 0;
-        this->frames = 0;
+        this->frames = 0; 
         this->lastFpsTime += 1000.0;
     }
 }
@@ -295,7 +310,7 @@ bool CrossCraft::isFree(const AABB &aabb) {
         return false;
     } else {
         for (int i = 0; i < this->level->entities.size(); ++i) {
-            if (this->level->entities[i]->bb.intersects(aabb)) {
+            if (this->level->entities[i]->bb.intersects(aabb)) { 
                 return false;
             }
         }
@@ -322,7 +337,7 @@ void CrossCraft::handleMouseClick(int mode) {
         }
     } else {
         if (this->hitResult->entityPos == 1) {
-            if (mode == 0) {
+            if (mode == 0 && this->gamemode->isSurvival()) {
                 this->hitResult->e->hurt(this->player, 4);
                 return;
             }
@@ -346,7 +361,7 @@ void CrossCraft::handleMouseClick(int mode) {
                     this->gamemode->hitTile(x, y, z);
                     return;
                 }
-            } else { 
+            } else {
                 int selected = this->player->inventory->getCurrentBlock();
                 if (selected <= 0) {
                     return;
@@ -385,7 +400,7 @@ void CrossCraft::handleMouseClick(int mode) {
     //         //     if (this->mpMode && this->client && this->client->isConnected()) {
     //         //         // this->level->setTile(this->hitResult->x, this->hitResult->y, this->hitResult->z, previousTile->id);
     //         //         BlockChangePacket* packet = new BlockChangePacket(
-    //         //             this->hitResult->x, this->hitResult->y, this->hitResult->z, 
+    //         //             this->hitResult->x, this->hitResult->y, this->hitResult->z,
     //         //             0, false);
     //         //         client->sendPacket(packet);
     //         //     }
@@ -412,12 +427,12 @@ void CrossCraft::handleMouseClick(int mode) {
 
     //     if (this->player->inventory->getCurrentBlock() != -1) {
     //         AABB* aabb = Tile::tiles[this->player->inventory->getCurrentBlock()]->getAABB(x, y, z);
-        
+
     //         if (aabb == nullptr || this->isFree(*aabb)) {
     //             this->level->setTile(x, y, z, this->player->inventory->getCurrentBlock());
     //             if (this->mpMode && client && client->isConnected()) {
     //                 BlockChangePacket* packet = new BlockChangePacket(
-    //                         x, y, z, 
+    //                         x, y, z,
     //                         this->player->inventory->getCurrentBlock(), true);
     //                 client->sendPacket(packet);
     //             }
@@ -425,7 +440,7 @@ void CrossCraft::handleMouseClick(int mode) {
     //                 this->player->inventory->removeItem(this->player->inventory->getCurrentBlock());
     //             }
     //         }
-            
+
     //         if (aabb != nullptr) {
     //             delete aabb;
     //         }
@@ -459,16 +474,16 @@ void CrossCraft::tick() {
         printf("CrossCraft: Pointer lock lost\n");
         this->mouseGrabbed = false;
         this->player->releaseAllKeys();
-        
+
         if (this->screen == nullptr) {
             this->setScreen(new PauseScreen());
         }
-    } 
-    
+    }
+
     else if (!this->mouseGrabbed && isActuallyGrabbed) {
         printf("CrossCraft: Pointer lock acquired\n");
         this->mouseGrabbed = true;
-        
+
         if (this->screen != nullptr && dynamic_cast<PauseScreen*>(this->screen)) {
             this->setScreen(nullptr);
         }
@@ -480,13 +495,13 @@ void CrossCraft::tick() {
         if (Mouse::getEventButtonState()) {
             this->grabMouse();
         }
-        
+
         if (Mouse::isGrabbed()) {
             this->waitingForFocus = false;
             this->mouseGrabbed = true;
         }
-        
-        return; 
+
+        return;
     }
 
     if (this->mouseGrabbed && !Mouse::isGrabbed()) {
@@ -574,8 +589,8 @@ void CrossCraft::tick() {
         }
         double dWheel = Mouse::getDWheel();
         if (dWheel != 0.0) {
-            const double threshold = 5.0; 
-            
+            const double threshold = 5.0;
+
             int scrollDirection = 0;
             if (dWheel > threshold) scrollDirection = 1;
             else if (dWheel < -threshold) scrollDirection = -1;
@@ -615,7 +630,7 @@ void CrossCraft::tick() {
                     if (Mouse::getEventButton() == 1 && Mouse::getEventButtonState()) {
                         if (this->hitResult != nullptr) {
                             int pickedID = this->level->getTile(this->hitResult->x, this->hitResult->y, this->hitResult->z);
-                            
+
                             if (pickedID == Tile::grass->id) {
                                 pickedID = Tile::dirt->id;
                             }
@@ -626,17 +641,7 @@ void CrossCraft::tick() {
 
                             if (this->player->inventory->inInventory(pickedID) != -1 || !this->gamemode->isSurvival()) {
                                 this->player->inventory->pickTile(pickedID);
-                            } 
-
-                            // if (pickedID > 0 && Tile::tiles[pickedID] != nullptr && Tile::tiles[pickedID]->mayPick()) {
-                            //     for (int i = 0; i < this->player->inventory->slots.size(); ++i) {
-                            //         if (this->player->inventory->slots[i] == pickedID) {
-                            //             this->player->inventory->selectedSlot = i;
-                            //             // this->selectedTile = this->hotbarSlots[this->hotbarIndex];
-                            //             break;
-                            //         }
-                            //     }
-                            // }
+                            }
                         }
                     }
                 }
@@ -675,7 +680,7 @@ void CrossCraft::tick() {
         // if (this->screen == nullptr && glfwGetMouseButton(this->window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS) {
         //     if (this->attackTime <= 0) {
         //         this->handleMouseClick(0);
-        //         // this->attackTime = 5; 
+        //         // this->attackTime = 5;
         //     }
         // }
 
@@ -741,17 +746,19 @@ update_world:
     }
 
     if (this->level != nullptr) {
-        this->heldBlock->lastPos = this->heldBlock->pos;
-        if (this->heldBlock->moving) {
-            ++this->heldBlock->offset;
-            if (this->heldBlock->offset == 7) {
-                this->heldBlock->offset = 0;
-                this->heldBlock->moving = false;
+        if (this->heldBlock != nullptr) {
+            this->heldBlock->lastPos = this->heldBlock->pos;
+            if (this->heldBlock->moving) {
+                ++this->heldBlock->offset;
+                if (this->heldBlock->offset == 7) {
+                    this->heldBlock->offset = 0;
+                    this->heldBlock->moving = false;
+                }
             }
         }
 
         if (this->player != nullptr) {
-            if (this->player->inventory != nullptr) {
+            if (this->player->inventory != nullptr && this->heldBlock != nullptr) {
                 int selected = this->player->inventory->getCurrentBlock();
                 Tile* tile = nullptr;
                 if (selected > 0) {
@@ -761,7 +768,7 @@ update_world:
                 float maxStep = 0.4f;
                 float step = 0.0f;
                 if (tile != nullptr) {
-                    step = (tile->id == this->heldBlock->tile->id ? 1.0f : 0.0f) - this->heldBlock->pos;
+                    step = (this->heldBlock->tile != nullptr && tile->id == this->heldBlock->tile->id ? 1.0f : 0.0f) - this->heldBlock->pos;
                 } else {
                     step = (this->heldBlock->tile == nullptr ? 1.0f : 0.0f) - this->heldBlock->pos;
                 }
@@ -782,7 +789,7 @@ update_world:
     // ticking network
     this->netData->tick();
 
-    if (mpMode && client->isConnected()) { 
+    if (mpMode && client->isConnected()) {
         PositionPacket* pos_packet = new PositionPacket(
             this->player->x, this->player->y, this->player->z,
             this->player->yRot, this->player->xRot
@@ -791,15 +798,15 @@ update_world:
     }
     ++this->ticks;
 }
- 
+
 void CrossCraft::raycast() {
     if (this->hitResult != nullptr) {
         delete this->hitResult;
         this->hitResult = nullptr;
     }
-    
+
     Ray ray = Ray::fromPlayer(this->player);
-    
+
     this->hitResult = ray.trace(this->level, this->player, this->gamemode->getReachDistance());
 }
 
@@ -847,10 +854,10 @@ void CrossCraft::render(float partialTicks) {
     this->levelRenderer->renderSurroundingGround();
     // render clouds
     glDisable(GL_LIGHTING);
-    this->setupFog(-1);
+    this->setupFog(0);
     this->levelRenderer->renderClouds(partialTicks);
     this->setupFog(1);
-    // render hits on tiles
+    // render hits on tiles 
     glEnable(GL_LIGHTING);
     if (this->hitResult != nullptr) {
         glCullFace(GL_BACK);
@@ -926,13 +933,13 @@ void CrossCraft::render(float partialTicks) {
     glDisable(GL_LIGHTING);
     glDisable(GL_TEXTURE_2D);
     glDisable(GL_FOG);
-    
+
     // render rain
     if (this->raining) {
         this->renderRain(partialTicks);
     }
 
-    // render outline 
+    // render outline
     if (this->hitResult != nullptr) {
         glDepthFunc(GL_LESS);
         glDisable(GL_ALPHA_TEST);
@@ -961,7 +968,6 @@ void CrossCraft::render(float partialTicks) {
     glDisable(GL_TEXTURE_2D);
     // render gui
     this->drawGui(partialTicks);
-    glfwSwapBuffers(window);
 }
 
 void CrossCraft::drawGui(float partialTicks) {
@@ -991,7 +997,7 @@ void CrossCraft::drawGui(float partialTicks) {
         // size_t maxMemory = emscripten_get_heap_max();
         // size_t totalMemory = emscripten_get_heap_size();
 
-        // struct mallinfo info = mallinfo(); 
+        // struct mallinfo info = mallinfo();
         // size_t usedMemory = info.uordblks;
         // size_t freeMemory = totalMemory - usedMemory;
 
@@ -1160,7 +1166,7 @@ void CrossCraft::checkGlError(const char str[]) {
         printf("@ %s\n", errorString);
         printf("%i: %s\n", errorCode, errorString);
     }
-} 
+}
 
 void CrossCraft::setupFog(int layer) {
     if (layer == -1) {
@@ -1203,7 +1209,7 @@ void CrossCraft::setupFog(int layer) {
             glFogi(GL_FOG_MODE, GL_EXP);
             glFogf(GL_FOG_DENSITY, 0.01f);
             glFogfv(GL_FOG_COLOR, this->fogColor1.data());
-            float br = 1.0f;
+            float br = 0.6f;
             glLightModelfv(GL_LIGHT_MODEL_AMBIENT, getBuffer(br, br, br, 1.0f));
         }
 
@@ -1330,6 +1336,9 @@ void CrossCraft::levelLoadUpdate(const char* status) {
 
 void CrossCraft::levelLoadProgress(int progress) {
     this->progressbar->updateProgressState(progress);
+    if (progress >= 100) {
+        this->progressbar->complete();
+    }
 }
 
 bool CrossCraft::loadLevel(const char username[], int levelid) {
@@ -1365,9 +1374,9 @@ void CrossCraft::generateNewLevel(int width, int height, int depth) {
     Logger::logf(PREFIX_DEBUG, "Before player reset\n");
 
     this->player->resetPos();
+    this->gamemode->prepareLevel(this->level);
     this->gamemode->preparePlayer(this->player);
     this->gamemode->apply(this->level);
-    this->gamemode->prepareLevel(this->level);
     this->gamemode->apply(this->player);
     // if (this->level != nullptr) {
     //     this->level->player = this->player;
@@ -1411,15 +1420,15 @@ void CrossCraft::drawErrorScreen() {
     glDisable(GL_TEXTURE_2D);
 
     glBegin(GL_QUADS);
-    
+
     glColor4f(0.42f, 0.08f, 0.07f, 1.0f);  // #6b1412
     glVertex2f(screenWidth, 0);
     glVertex2f(0, 0);
-    
+
     glColor4f(0.24f, 0.02f, 0.02f, 1.0f); // #3d0505
     glVertex2f(0, screenHeight);
     glVertex2f(screenWidth, screenHeight);
-    
+
     glEnd();
 
     glPushMatrix();
@@ -1445,34 +1454,34 @@ void CrossCraft::connectToServer() {
 
     std::string status = "Connecting... (Attempt " + std::to_string(currentUrlIndex) + "/" + std::to_string(connectionUrls.size()) + ")";
     this->beginLevelLoading("Connecting to server...");
-    this->levelLoadUpdate(status.c_str()); 
+    this->levelLoadUpdate(status.c_str());
     this->levelLoadProgress(10);
-
+    
     if (client == nullptr) {
         client = new Client();
         this->netData->handler->client = client;
     }
-    
+
     // client->setOnConnect([this]() {
     //     this->canRender = false;
     //     Logger::logf(PREFIX_NETWORK, "WebSocket connection opened, waiting for Server ID...\n");
     // });
-    
-    client->setOnPacket([this](Packet* packet) {
-        this->netData->handler->handleNetworkPacket(packet);
-    });
+
+    // client->setOnPacket([this](Packet* packet) {
+    //     this->netData->handler->handleNetworkPacket(packet);
+    // });
 
     client->setOnError([this](std::string error) {
         Logger::logf(PREFIX_NETWORK, "Attempt %d failed: %s\n", this->currentUrlIndex, error.c_str());
-        this->connectToServer(); 
+        this->connectToServer();
     });
 
     client->setOnClose([this](std::string reason) {
         this->showErrorScreen("Disconnected", reason);
     });
-    
+
     this->beginLevelLoading("Connecting to server...");
-    this->levelLoadUpdate("Establishing connection"); 
+    this->levelLoadUpdate("Establishing connection");
     this->levelLoadProgress(10);
     client->connect(urlToTry);
 }
@@ -1483,7 +1492,6 @@ void CrossCraft::connectError(std::string error) {
 }
 
 void CrossCraft::handleNetworkPacket(Packet* packet) {
-    
 }
 
 extern "C" {
@@ -1491,7 +1499,7 @@ extern "C" {
     void showCrashScreen(const char* msg) {
         if (CrossCraft::instance) {
             printf("Creating crash screen for: %s\n", msg);
-            emscripten_cancel_main_loop(); 
+            emscripten_cancel_main_loop();
             CrossCraft::instance->showErrorScreen("Runtime Error", msg);
             glfwMakeContextCurrent(CrossCraft::instance->window);
             CrossCraft::instance->drawErrorScreen();

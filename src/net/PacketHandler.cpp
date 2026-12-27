@@ -44,23 +44,40 @@ void PacketHandler::handleNetworkPacket(Packet* packet) {
         }
 
         case PacketType::LEVEL_DATA: {
+            Logger::logf(PREFIX_NETWORK, "DEBUG: LEVEL_DATA start\n");
             this->cc->levelLoadProgress(80);
             LevelLoadPacket* p = static_cast<LevelLoadPacket*>(packet);
             
-            this->cc->level->isRemote = true;
+            Logger::logf(PREFIX_NETWORK, "DEBUG: decompressing gzip (%d bytes)...\n", (int)p->compressedData.size());
             std::vector<uint8_t> levelData = this->cc->levelIO->decompressGzip(p->compressedData.data(), p->compressedData.size());
+            Logger::logf(PREFIX_NETWORK, "DEBUG: decompressed size: %d\n", (int)levelData.size());
+            
+            size_t expected = (size_t)p->width * (size_t)p->depth * (size_t)p->height;
+            Logger::logf(PREFIX_NETWORK, "DEBUG: decompressed=%zu, expected=%zu\n", levelData.size(), expected);
+
+            this->cc->level->isRemote = true;
             this->cc->level->setData(p->width, p->depth, p->height, levelData); // fff
-            this->cc->level->addEntity(this->cc->player);
+            Logger::logf(PREFIX_NETWORK, "DEBUG: setData finished\n");
+            // this->cc->level->addEntity(this->cc->player);
+            if (this->cc->levelRenderer) {
+                delete this->cc->levelRenderer;
+                this->cc->levelRenderer = new LevelRenderer(this->cc->level, this->cc->textures);
+            }
+            Logger::logf(PREFIX_NETWORK, "DEBUG: levelRenderer reinitialized\n");
             this->cc->level->player = this->cc->player;
+            this->cc->level->addEntity(this->cc->player);
 
             this->cc->levelLoadProgress(100);
             this->cc->canRender = true;
+            this->cc->setScreen(nullptr);
         
             Logger::logf(PREFIX_NETWORK, "Level data received and processed. %i, %i, %i\n", p->width, p->depth, p->height);
             RequestSpawnPositionPacket* requestPacket = new RequestSpawnPositionPacket();
             this->client->sendPacket(requestPacket);
             RequestSpawnplayersPacket* spawnPlayers = new RequestSpawnplayersPacket();
             this->client->sendPacket(spawnPlayers);
+            Logger::logf(PREFIX_NETWORK, "DEBUG: LEVEL_DATA complete\n");
+            this->cc->progressbar->complete();
             break;
         }
             

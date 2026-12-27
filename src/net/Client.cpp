@@ -147,3 +147,4 @@ EM_BOOL Client::onMessage(int eventType, const EmscriptenWebSocketMessageEvent* 
     
     return EM_TRUE;
 }
+

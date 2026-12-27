@@ -29,6 +29,49 @@
                 "focus": false,
                 "panel": "shared"
             }
+        },
+        {
+            "label": "Server: Configure",
+            "type": "shell",
+            "command": "cmake -S . -B build-server -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Server: Build",
+            "type": "shell",
+            "command": "cmake --build build-server",
+            "group": "build",
+            "dependsOn": "Server: Configure",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "Server: Run",
+            "type": "shell",
+            "command": "./ReCraftServer",
+            "options": {
+                "cwd": "${workspaceFolder}/build-server/bin"
+            },
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "shared"
+            }
         }
     ]
 }

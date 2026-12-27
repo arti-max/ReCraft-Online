@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+    <FileVersion major="1" minor="6" />
+    <Project>
+        <Option title="CrossCraftWebPP" />
+        <Option makefile="build.ninja" />
+        <Option makefile_is_custom="1" />
+        <Option execution_dir="/run/media/poly9a/Новый том/!jsproj/CrossCraftWebPP/build" />
+        <Option pch_mode="2" />
+        <Option compiler="clang" />
+        <Option virtualFolders="CMake Files/;Configs/;Web Templates/;Resources/;Libraries &amp; Includes/;Sources/;Headers/;" />
+        <Build>
+            <Target title="Debug">
+                <Option output="bin/Debug/CrossCraftWebPP" prefix_auto="1" extension_auto="1" />
+                <Option object_output="obj/Debug/" />
+                <Option type="1" />
+                <Option compiler="clang" />
+                <Compiler>
+                    <Add option="-g" />
+                </Compiler>
+                <MakeCommands>
+                    <Build command="ninja" />
+                    <CompileFile command="" />
+                    <Clean command="ninja clean" />
+                    <DistClean command="$make -f $makefile distclean$target" />
+                    <AskRebuildNeeded command="" />
+                    <SilentBuild command="ninja &gt; $(CMD_NULL)" />
+                </MakeCommands>
+            </Target>
+            <Target title="Release">
+                <Option output="bin/Release/CrossCraftWebPP" prefix_auto="1" extension_auto="1" />
+                <Option object_output="obj/Release/" />
+                <Option type="1" />
+                <Option compiler="clang" />
+                <Compiler>
+                    <Add option="-O2" />
+                </Compiler>
+                <Linker>
+                    <Add option="-s" />
+                </Linker>
+                <MakeCommands>
+                    <Build command="ninja" />
+                    <CompileFile command="" />
+                    <Clean command="ninja clean" />
+                    <DistClean command="$make -f $makefile distclean$target" />
+                    <AskRebuildNeeded command="" />
+                    <SilentBuild command="ninja &gt; $(CMD_NULL)" />
+                </MakeCommands>
+            </Target>
+        </Build>
+
+        <!-- Project Configurations & Templates -->
+        <Unit filename="CMakeLists.txt">
+            <Option virtualFolder="CMake Files/" />
+        </Unit>
+        <Unit filename="build.cfg">
+            <Option virtualFolder="Configs/" />
+        </Unit>
+        <Unit filename="shell_creative.html">
+            <Option virtualFolder="Web Templates/" />
+        </Unit>
+        <Unit filename="shell_survival.html">
+            <Option virtualFolder="Web Templates/" />
+        </Unit>
+
+        <!-- Resources & Textures -->
+        <Unit filename="resources/terrain.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/char.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/rock.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/rock2.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/dirt.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/water.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/default.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/clouds.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/rain.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/particles.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/gui/gui.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/armor/plate.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/armor/chain.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/mob/zombie.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/mob/skeleton.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/mob/pig.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/mob/spider.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/mob/sheep.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+        <Unit filename="resources/mob/sheep_fur.png">
+            <Option virtualFolder="Resources/" />
+        </Unit>
+
+        <!-- External Libraries & Includes -->
+        <Unit filename="include/EGL/egl.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/EGL/eglext.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/EGL/eglplatform.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GL/gl.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GL/gl_mangle.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GL/glext.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GL/glu.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GL/glu_mangle.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GL/glx.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GL/glx_mangle.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GL/glxext.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GL/internal/dri_interface.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GLES/egl.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GLES/gl.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GLES/gl2.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GLES/gl2ext.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GLES/gl2platform.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GLES/gl3.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GLES/gl3ext.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GLES/gl3platform.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GLES/glext.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/GLES/glplatform.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/KHR/khrplatform.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/android_debug.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/cord.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/cord_pos.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/ec.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/gc.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/gc_allocator.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/gc_backptr.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/gc_config_macros.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/gc_cpp.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/gc_disclaim.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/gc_gcj.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/gc_inline.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/gc_mark.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/gc_pthread_redirects.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/gc_tiny_fl.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/gc_typed.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/gc_version.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/javaxfc.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc/leak_detector.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gc_cpp.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gl4eshint.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/gl4esinit.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/khash.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/private/darwin_semaphore.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/private/dbg_mlc.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/private/gc_alloc_ptrs.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/private/gc_atomic_ops.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/private/gc_hdrs.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/private/gc_locks.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/private/gc_pmark.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/private/gc_priv.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/private/gcconfig.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/private/pthread_support.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/private/specific.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+        <Unit filename="include/private/thread_local_alloc.h"><Option virtualFolder="Libraries &amp; Includes/" /></Unit>
+
+        <!-- Sources (без папки src/) -->
+        <Unit filename="src/CrossCraft.cpp"><Option virtualFolder="Sources/" /></Unit>
+        <Unit filename="src/CrossCraftApplet.cpp"><Option virtualFolder="Sources/" /></Unit>
+        <Unit filename="src/Data.cpp"><Option virtualFolder="Sources/" /></Unit>
+        <Unit filename="src/Entity.cpp"><Option virtualFolder="Sources/" /></Unit>
+        <Unit filename="src/Progressbar.cpp"><Option virtualFolder="Sources/" /></Unit>
+        <Unit filename="src/Settings.cpp"><Option virtualFolder="Sources/" /></Unit>
+        <Unit filename="src/Timer.cpp"><Option virtualFolder="Sources/" /></Unit>
+        <Unit filename="src/main.cpp"><Option virtualFolder="Sources/" /></Unit>
+        <Unit filename="src/character/Cube.cpp"><Option virtualFolder="Sources/character/" /></Unit>
+        <Unit filename="src/character/Zombie.cpp"><Option virtualFolder="Sources/character/" /></Unit>
+        <Unit filename="src/character/ZombieModel.cpp"><Option virtualFolder="Sources/character/" /></Unit>
+        <Unit filename="src/gamemode/CreativeGameMode.cpp"><Option virtualFolder="Sources/gamemode/" /></Unit>
+        <Unit filename="src/gamemode/GameMode.cpp"><Option virtualFolder="Sources/gamemode/" /></Unit>
+        <Unit filename="src/gamemode/SurvivalGameMode.cpp"><Option virtualFolder="Sources/gamemode/" /></Unit>
+        <Unit filename="src/gui/Font.cpp"><Option virtualFolder="Sources/gui/" /></Unit>
+        <Unit filename="src/gui/Screen.cpp"><Option virtualFolder="Sources/gui/" /></Unit>
+        <Unit filename="src/gui/ingame/BlockSelectScreen.cpp"><Option virtualFolder="Sources/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/ingame/ChatGui.cpp"><Option virtualFolder="Sources/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/ingame/ChatScreen.cpp"><Option virtualFolder="Sources/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/ingame/DeathScreen.cpp"><Option virtualFolder="Sources/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/ingame/Hud.cpp"><Option virtualFolder="Sources/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/ingame/InventoryScreen.cpp"><Option virtualFolder="Sources/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/ingame/PlayerListScreen.cpp"><Option virtualFolder="Sources/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/pause/LevelGenerateScreen.cpp"><Option virtualFolder="Sources/gui/pause/" /></Unit>
+        <Unit filename="src/gui/pause/LevelLoadScreen.cpp"><Option virtualFolder="Sources/gui/pause/" /></Unit>
+        <Unit filename="src/gui/pause/LevelSaveInputScreen.cpp"><Option virtualFolder="Sources/gui/pause/" /></Unit>
+        <Unit filename="src/gui/pause/LevelSaveScreen.cpp"><Option virtualFolder="Sources/gui/pause/" /></Unit>
+        <Unit filename="src/gui/pause/PauseScreen.cpp"><Option virtualFolder="Sources/gui/pause/" /></Unit>
+        <Unit filename="src/gui/pause/settings/ControlsScreen.cpp"><Option virtualFolder="Sources/gui/pause/settings/" /></Unit>
+        <Unit filename="src/gui/pause/settings/SettingsScreen.cpp"><Option virtualFolder="Sources/gui/pause/settings/" /></Unit>
+        <Unit filename="src/item/Arrow.cpp"><Option virtualFolder="Sources/item/" /></Unit>
+        <Unit filename="src/item/Item.cpp"><Option virtualFolder="Sources/item/" /></Unit>
+        <Unit filename="src/item/Sign.cpp"><Option virtualFolder="Sources/item/" /></Unit>
+        <Unit filename="src/item/TNT.cpp"><Option virtualFolder="Sources/item/" /></Unit>
+        <Unit filename="src/level/Chunk.cpp"><Option virtualFolder="Sources/level/" /></Unit>
+        <Unit filename="src/level/EntityMesh.cpp"><Option virtualFolder="Sources/level/" /></Unit>
+        <Unit filename="src/level/EntityMeshSlot.cpp"><Option virtualFolder="Sources/level/" /></Unit>
+        <Unit filename="src/level/Level.cpp"><Option virtualFolder="Sources/level/" /></Unit>
+        <Unit filename="src/level/LevelIO.cpp"><Option virtualFolder="Sources/level/" /></Unit>
+        <Unit filename="src/level/MobSpawner.cpp"><Option virtualFolder="Sources/level/" /></Unit>
+        <Unit filename="src/level/io/v4.cpp"><Option virtualFolder="Sources/level/io/" /></Unit>
+        <Unit filename="src/level/levelgen/LevelGen.cpp"><Option virtualFolder="Sources/level/levelgen/" /></Unit>
+        <Unit filename="src/level/levelgen/PerlinNoiseFilter.cpp"><Option virtualFolder="Sources/level/levelgen/" /></Unit>
+        <Unit filename="src/level/render/LevelRenderer.cpp"><Option virtualFolder="Sources/level/render/" /></Unit>
+        <Unit filename="src/level/tile/BookshelfTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/BushTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/CalmLiquidTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/FallingTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/FlowerTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/GlassTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/GrassTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/LiquidTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/LogTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/MushroomTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/OreTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/SlabTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/SpongeTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/TNTTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/Tile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/TransparentTile.cpp"><Option virtualFolder="Sources/level/tile/" /></Unit>
+        <Unit filename="src/mob/HumanMob.cpp"><Option virtualFolder="Sources/mob/" /></Unit>
+        <Unit filename="src/mob/Mob.cpp"><Option virtualFolder="Sources/mob/" /></Unit>
+        <Unit filename="src/mob/Sheep.cpp"><Option virtualFolder="Sources/mob/" /></Unit>
+        <Unit filename="src/mob/ai/BasicAI.cpp"><Option virtualFolder="Sources/mob/ai/" /></Unit>
+        <Unit filename="src/mob/ai/BasicAttackAI.cpp"><Option virtualFolder="Sources/mob/ai/" /></Unit>
+        <Unit filename="src/mob/ai/CreeperAI.cpp"><Option virtualFolder="Sources/mob/ai/" /></Unit>
+        <Unit filename="src/mob/ai/JumpAttackAI.cpp"><Option virtualFolder="Sources/mob/ai/" /></Unit>
+        <Unit filename="src/mob/ai/SkeletonAI.cpp"><Option virtualFolder="Sources/mob/ai/" /></Unit>
+        <Unit filename="src/modding/api/v1/V1API.cpp"><Option virtualFolder="Sources/modding/api/v1/" /></Unit>
+        <Unit filename="src/net/Client.cpp"><Option virtualFolder="Sources/net/" /></Unit>
+        <Unit filename="src/net/NetworkData.cpp"><Option virtualFolder="Sources/net/" /></Unit>
+        <Unit filename="src/net/NetworkPlayer.cpp"><Option virtualFolder="Sources/net/" /></Unit>
+        <Unit filename="src/net/PacketHandler.cpp"><Option virtualFolder="Sources/net/" /></Unit>
+        <Unit filename="src/net/packet/Packet.cpp"><Option virtualFolder="Sources/net/packet/" /></Unit>
+        <Unit filename="src/particle/Particle.cpp"><Option virtualFolder="Sources/particle/" /></Unit>
+        <Unit filename="src/particle/ParticleEngine.cpp"><Option virtualFolder="Sources/particle/" /></Unit>
+        <Unit filename="src/phys/AABB.cpp"><Option virtualFolder="Sources/phys/" /></Unit>
+        <Unit filename="src/player/Inventory.cpp"><Option virtualFolder="Sources/player/" /></Unit>
+        <Unit filename="src/player/Player.cpp"><Option virtualFolder="Sources/player/" /></Unit>
+        <Unit filename="src/render/Frustum.cpp"><Option virtualFolder="Sources/render/" /></Unit>
+        <Unit filename="src/render/Renderer.cpp"><Option virtualFolder="Sources/render/" /></Unit>
+        <Unit filename="src/render/Tessellator.cpp"><Option virtualFolder="Sources/render/" /></Unit>
+        <Unit filename="src/render/Textures.cpp"><Option virtualFolder="Sources/render/" /></Unit>
+        <Unit filename="src/sound/ResourceDownloader.cpp"><Option virtualFolder="Sources/sound/" /></Unit>
+        <Unit filename="src/sound/SoundManager.cpp"><Option virtualFolder="Sources/sound/" /></Unit>
+        <Unit filename="src/sound/SoundType.cpp"><Option virtualFolder="Sources/sound/" /></Unit>
+        <Unit filename="src/util/Keyboard.cpp"><Option virtualFolder="Sources/util/" /></Unit>
+        <Unit filename="src/util/Mouse.cpp"><Option virtualFolder="Sources/util/" /></Unit>
+
+        <!-- Headers (без папки src/) -->
+        <Unit filename="src/CrossCraft.hpp"><Option virtualFolder="Headers/" /></Unit>
+        <Unit filename="src/CrossCraftApplet.hpp"><Option virtualFolder="Headers/" /></Unit>
+        <Unit filename="src/Data.hpp"><Option virtualFolder="Headers/" /></Unit>
+        <Unit filename="src/Entity.hpp"><Option virtualFolder="Headers/" /></Unit>
+        <Unit filename="src/EntityType.hpp"><Option virtualFolder="Headers/" /></Unit>
+        <Unit filename="src/HitResult.hpp"><Option virtualFolder="Headers/" /></Unit>
+        <Unit filename="src/Key.hpp"><Option virtualFolder="Headers/" /></Unit>
+        <Unit filename="src/Progressbar.hpp"><Option virtualFolder="Headers/" /></Unit>
+        <Unit filename="src/Settings.hpp"><Option virtualFolder="Headers/" /></Unit>
+        <Unit filename="src/Timer.hpp"><Option virtualFolder="Headers/" /></Unit>
+        <Unit filename="src/User.hpp"><Option virtualFolder="Headers/" /></Unit>
+        <Unit filename="src/character/Cube.hpp"><Option virtualFolder="Headers/character/" /></Unit>
+        <Unit filename="src/character/Polygon.hpp"><Option virtualFolder="Headers/character/" /></Unit>
+        <Unit filename="src/character/Vec3.hpp"><Option virtualFolder="Headers/character/" /></Unit>
+        <Unit filename="src/character/Vertex.hpp"><Option virtualFolder="Headers/character/" /></Unit>
+        <Unit filename="src/character/Zombie.hpp"><Option virtualFolder="Headers/character/" /></Unit>
+        <Unit filename="src/character/ZombieModel.hpp"><Option virtualFolder="Headers/character/" /></Unit>
+        <Unit filename="src/gamemode/CreativeGameMode.hpp"><Option virtualFolder="Headers/gamemode/" /></Unit>
+        <Unit filename="src/gamemode/GameMode.hpp"><Option virtualFolder="Headers/gamemode/" /></Unit>
+        <Unit filename="src/gamemode/SurvivalGameMode.hpp"><Option virtualFolder="Headers/gamemode/" /></Unit>
+        <Unit filename="src/gui/Button.hpp"><Option virtualFolder="Headers/gui/" /></Unit>
+        <Unit filename="src/gui/Font.hpp"><Option virtualFolder="Headers/gui/" /></Unit>
+        <Unit filename="src/gui/Screen.hpp"><Option virtualFolder="Headers/gui/" /></Unit>
+        <Unit filename="src/gui/ingame/BlockSelectScreen.hpp"><Option virtualFolder="Headers/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/ingame/ChatGui.hpp"><Option virtualFolder="Headers/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/ingame/ChatScreen.hpp"><Option virtualFolder="Headers/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/ingame/DeathScreen.hpp"><Option virtualFolder="Headers/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/ingame/Hud.hpp"><Option virtualFolder="Headers/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/ingame/InventoryScreen.hpp"><Option virtualFolder="Headers/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/ingame/PlayerListScreen.hpp"><Option virtualFolder="Headers/gui/ingame/" /></Unit>
+        <Unit filename="src/gui/pause/LevelGenerateScreen.hpp"><Option virtualFolder="Headers/gui/pause/" /></Unit>
+        <Unit filename="src/gui/pause/LevelLoadScreen.hpp"><Option virtualFolder="Headers/gui/pause/" /></Unit>
+        <Unit filename="src/gui/pause/LevelSaveInputScreen.hpp"><Option virtualFolder="Headers/gui/pause/" /></Unit>
+        <Unit filename="src/gui/pause/LevelSaveScreen.hpp"><Option virtualFolder="Headers/gui/pause/" /></Unit>
+        <Unit filename="src/gui/pause/PauseScreen.hpp"><Option virtualFolder="Headers/gui/pause/" /></Unit>
+        <Unit filename="src/gui/pause/settings/ControlsScreen.hpp"><Option virtualFolder="Headers/gui/pause/settings/" /></Unit>
+        <Unit filename="src/gui/pause/settings/SettingsScreen.hpp"><Option virtualFolder="Headers/gui/pause/settings/" /></Unit>
+        <Unit filename="src/item/Arrow.hpp"><Option virtualFolder="Headers/item/" /></Unit>
+        <Unit filename="src/item/Item.hpp"><Option virtualFolder="Headers/item/" /></Unit>
+        <Unit filename="src/item/ItemModel.hpp"><Option virtualFolder="Headers/item/" /></Unit>
+        <Unit filename="src/item/Sign.hpp"><Option virtualFolder="Headers/item/" /></Unit>
+        <Unit filename="src/item/SignModel.hpp"><Option virtualFolder="Headers/item/" /></Unit>
+        <Unit filename="src/item/TNT.hpp"><Option virtualFolder="Headers/item/" /></Unit>
+        <Unit filename="src/item/TNTModel.hpp"><Option virtualFolder="Headers/item/" /></Unit>
+        <Unit filename="src/item/TakeEntityAnim.hpp"><Option virtualFolder="Headers/item/" /></Unit>
+        <Unit filename="src/level/Chunk.hpp"><Option virtualFolder="Headers/level/" /></Unit>
+        <Unit filename="src/level/EntityMesh.hpp"><Option virtualFolder="Headers/level/" /></Unit>
+        <Unit filename="src/level/EntityMeshSlot.hpp"><Option virtualFolder="Headers/level/" /></Unit>
+        <Unit filename="src/level/Level.hpp"><Option virtualFolder="Headers/level/" /></Unit>
+        <Unit filename="src/level/LevelIO.hpp"><Option virtualFolder="Headers/level/" /></Unit>
+        <Unit filename="src/level/LevelLoaderListener.hpp"><Option virtualFolder="Headers/level/" /></Unit>
+        <Unit filename="src/level/MobSpawner.hpp"><Option virtualFolder="Headers/level/" /></Unit>
+        <Unit filename="src/level/fx/Smolder.hpp"><Option virtualFolder="Headers/level/fx/" /></Unit>
+        <Unit filename="src/level/io/LoadLevel.hpp"><Option virtualFolder="Headers/level/io/" /></Unit>
+        <Unit filename="src/level/io/consts.hpp"><Option virtualFolder="Headers/level/io/" /></Unit>
+        <Unit filename="src/level/io/v4.hpp"><Option virtualFolder="Headers/level/io/" /></Unit>
+        <Unit filename="src/level/levelgen/LevelGen.hpp"><Option virtualFolder="Headers/level/levelgen/" /></Unit>
+        <Unit filename="src/level/levelgen/PerlinNoiseFilter.hpp"><Option virtualFolder="Headers/level/levelgen/" /></Unit>
+        <Unit filename="src/level/levelgen/synth/CombinedNoise.hpp"><Option virtualFolder="Headers/level/levelgen/synth/" /></Unit>
+        <Unit filename="src/level/levelgen/synth/ImprovedNoise.hpp"><Option virtualFolder="Headers/level/levelgen/synth/" /></Unit>
+        <Unit filename="src/level/levelgen/synth/Noise.hpp"><Option virtualFolder="Headers/level/levelgen/synth/" /></Unit>
+        <Unit filename="src/level/levelgen/synth/OctaveNoise.hpp"><Option virtualFolder="Headers/level/levelgen/synth/" /></Unit>
+        <Unit filename="src/level/liquid/LiquidType.hpp"><Option virtualFolder="Headers/level/liquid/" /></Unit>
+        <Unit filename="src/level/render/LevelListener.hpp"><Option virtualFolder="Headers/level/render/" /></Unit>
+        <Unit filename="src/level/render/LevelRenderer.hpp"><Option virtualFolder="Headers/level/render/" /></Unit>
+        <Unit filename="src/level/sort/DirtyChunkSorter.hpp"><Option virtualFolder="Headers/level/sort/" /></Unit>
+        <Unit filename="src/level/sort/DistanceSorter.hpp"><Option virtualFolder="Headers/level/sort/" /></Unit>
+        <Unit filename="src/level/tile/BookshelfTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/BushTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/CalmLiquidTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/FallingTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/FlowerTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/GlassTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/GrassTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/LiquidTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/LogTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/MushroomTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/OreTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/SlabTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/SpongeTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/TNTTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/Tile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/level/tile/TransparentTile.hpp"><Option virtualFolder="Headers/level/tile/" /></Unit>
+        <Unit filename="src/mob/AnimalMob.hpp"><Option virtualFolder="Headers/mob/" /></Unit>
+        <Unit filename="src/mob/Creeper.hpp"><Option virtualFolder="Headers/mob/" /></Unit>
+        <Unit filename="src/mob/HumanMob.hpp"><Option virtualFolder="Headers/mob/" /></Unit>
+        <Unit filename="src/mob/Mob.hpp"><Option virtualFolder="Headers/mob/" /></Unit>
+        <Unit filename="src/mob/Sheep.hpp"><Option virtualFolder="Headers/mob/" /></Unit>
+        <Unit filename="src/mob/Skeleton.hpp"><Option virtualFolder="Headers/mob/" /></Unit>
+        <Unit filename="src/mob/Spider.hpp"><Option virtualFolder="Headers/mob/" /></Unit>
+        <Unit filename="src/mob/Zombie.hpp"><Option virtualFolder="Headers/mob/" /></Unit>
+        <Unit filename="src/mob/ai/AI.hpp"><Option virtualFolder="Headers/mob/ai/" /></Unit>
+        <Unit filename="src/mob/ai/BasicAI.hpp"><Option virtualFolder="Headers/mob/ai/" /></Unit>
+        <Unit filename="src/mob/ai/BasicAttackAI.hpp"><Option virtualFolder="Headers/mob/ai/" /></Unit>
+        <Unit filename="src/mob/ai/CreeperAI.hpp"><Option virtualFolder="Headers/mob/ai/" /></Unit>
+        <Unit filename="src/mob/ai/JumpAttackAI.hpp"><Option virtualFolder="Headers/mob/ai/" /></Unit>
+        <Unit filename="src/mob/ai/SkeletonAI.hpp"><Option virtualFolder="Headers/mob/ai/" /></Unit>
+        <Unit filename="src/modding/ModLoader.hpp"><Option virtualFolder="Headers/modding/" /></Unit>
+        <Unit filename="src/modding/api/ModAPI.hpp"><Option virtualFolder="Headers/modding/api/" /></Unit>
+        <Unit filename="src/modding/api/v1/V1API.hpp"><Option virtualFolder="Headers/modding/api/v1/" /></Unit>
+        <Unit filename="src/model/CreeperModel.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/model/HumanModel.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/model/Model.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/model/ModelManager.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/model/ModelPart.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/model/PigModel.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/model/Quad.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/model/SheepFurModel.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/model/SheepModel.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/model/SkeletonModel.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/model/SpiderModel.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/model/Vec3D.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/model/Vertex.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/model/ZombieModel.hpp"><Option virtualFolder="Headers/model/" /></Unit>
+        <Unit filename="src/net/Client.hpp"><Option virtualFolder="Headers/net/" /></Unit>
+        <Unit filename="src/net/NetworkData.hpp"><Option virtualFolder="Headers/net/" /></Unit>
+        <Unit filename="src/net/NetworkPlayer.hpp"><Option virtualFolder="Headers/net/" /></Unit>
+        <Unit filename="src/net/PacketHandler.hpp"><Option virtualFolder="Headers/net/" /></Unit>
+        <Unit filename="src/net/packet/BlockChangePacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/BlockUpdatePacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/ChatMessagePacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/ChatPacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/DespawnPlayerPacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/EntityDespawnPacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/EntitySpawnPacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/LevelLoadPacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/LoginPacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/LoginResponsePacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/Packet.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/PacketType.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/PositionPacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/RequestLevelDataPacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/RequestSpawnPlayersPacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/RequestSpawnPositionPacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/ServerIdent.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/SetSpawnPositionPacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/net/packet/SpawnPlayerPacket.hpp"><Option virtualFolder="Headers/net/packet/" /></Unit>
+        <Unit filename="src/particle/Particle.hpp"><Option virtualFolder="Headers/particle/" /></Unit>
+        <Unit filename="src/particle/ParticleEngine.hpp"><Option virtualFolder="Headers/particle/" /></Unit>
+        <Unit filename="src/particle/SmokeParticle.hpp"><Option virtualFolder="Headers/particle/" /></Unit>
+        <Unit filename="src/particle/TileParticle.hpp"><Option virtualFolder="Headers/particle/" /></Unit>
+        <Unit filename="src/particle/WaterDropPatricle.hpp"><Option virtualFolder="Headers/particle/" /></Unit>
+        <Unit filename="src/phys/AABB.hpp"><Option virtualFolder="Headers/phys/" /></Unit>
+        <Unit filename="src/player/Inventory.hpp"><Option virtualFolder="Headers/player/" /></Unit>
+        <Unit filename="src/player/Player.hpp"><Option virtualFolder="Headers/player/" /></Unit>
+        <Unit filename="src/player/PlayerAI.hpp"><Option virtualFolder="Headers/player/" /></Unit>
+        <Unit filename="src/render/Frustum.hpp"><Option virtualFolder="Headers/render/" /></Unit>
+        <Unit filename="src/render/HeldBlock.hpp"><Option virtualFolder="Headers/render/" /></Unit>
+        <Unit filename="src/render/Renderer.hpp"><Option virtualFolder="Headers/render/" /></Unit>
+        <Unit filename="src/render/Tessellator.hpp"><Option virtualFolder="Headers/render/" /></Unit>
+        <Unit filename="src/render/Textures.hpp"><Option virtualFolder="Headers/render/" /></Unit>
+        <Unit filename="src/render/fx/LavaTextureFX.hpp"><Option virtualFolder="Headers/render/fx/" /></Unit>
+        <Unit filename="src/render/fx/TextureFX.hpp"><Option virtualFolder="Headers/render/fx/" /></Unit>
+        <Unit filename="src/render/fx/WaterTextureFX.hpp"><Option virtualFolder="Headers/render/fx/" /></Unit>
+        <Unit filename="src/sound/ResourceDownloader.hpp"><Option virtualFolder="Headers/sound/" /></Unit>
+        <Unit filename="src/sound/SoundManager.hpp"><Option virtualFolder="Headers/sound/" /></Unit>
+        <Unit filename="src/sound/SoundType.hpp"><Option virtualFolder="Headers/sound/" /></Unit>
+        <Unit filename="src/util/Keyboard.hpp"><Option virtualFolder="Headers/util/" /></Unit>
+        <Unit filename="src/util/Logger.hpp"><Option virtualFolder="Headers/util/" /></Unit>
+        <Unit filename="src/util/Mouse.hpp"><Option virtualFolder="Headers/util/" /></Unit>
+        <Unit filename="src/util/Random.hpp"><Option virtualFolder="Headers/util/" /></Unit>
+        <Unit filename="src/util/Ray.hpp"><Option virtualFolder="Headers/util/" /></Unit>
+        <Unit filename="src/util/TinyFormat.hpp"><Option virtualFolder="Headers/util/" /></Unit>
+        <Unit filename="src/util/UVMapper.hpp"><Option virtualFolder="Headers/util/" /></Unit>
+        <Unit filename="src/util/Utils.hpp"><Option virtualFolder="Headers/util/" /></Unit>
+        <Extensions />
+    </Project>
+</CodeBlocks_project_file>

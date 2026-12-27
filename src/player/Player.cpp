@@ -14,6 +14,7 @@ Player::Player(Level* level, Settings* settings) : Mob(level) {
             Logger::logf(PREFIX_DEBUG, "Remove old player...\n");
             level->removeEntity(this);
         }
+        this->removeExternally = true;
         level->player = this;
         level->addEntity(this);
     }

@@ -141,11 +141,12 @@ void Level::findSpawn() {
         ++i;
         x = rnd->nextInt(this->width / 2) + this->width / 4;
         z = rnd->nextInt(this->height / 2) + this->height / 4;
-        y = this->getHighestTile(x, y) + 1;
+        y = this->getHighestTile(x, z) + 1;
         if (i == 1000) {
             this->xSpawn = x;
             this->ySpawn = -100;
             this->zSpawn = z;
+            delete rnd;
             return;
         }
 

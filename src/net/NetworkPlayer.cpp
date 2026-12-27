@@ -15,7 +15,8 @@ NetworkPlayer::NetworkPlayer(Level* level, int playerId, std::string &username, 
     this->displayName = username;
 
 
-    this->modelName = "human"; 
+    this->modelName = "human";
+    this->rotOffs = 180.0f;
     
     if (this->ai != nullptr) {
         delete this->ai;

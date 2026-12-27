@@ -242,6 +242,7 @@ bool LevelIO::loadOnline(Level* level, const std::string& serverUrl, const std::
         cc->progressbar->updateProgressStatus(status);
         cc->levelLoadProgress(-1);
         emscripten_sleep(1000);
+        cc->progressbar->complete();
         return false;
     }
 
@@ -255,7 +256,7 @@ bool LevelIO::loadOnline(Level* level, const std::string& serverUrl, const std::
         cc->levelLoadProgress(100);
         emscripten_sleep(1000);
     }
-
+    cc->progressbar->complete();
     return result;
 }
 
@@ -474,6 +475,7 @@ bool LevelIO::load(Level* level, const uint8_t* data, size_t length) {
         std::cout << "Level loaded: " << name << " (" << width << "x" << height << "x" << depth << ") spawned: " << SPAWNED_MOBS << std::endl;
         
         cc->levelLoadProgress(100);
+        cc->progressbar->complete();
         return true;
         
     } catch (const std::exception& e) {
@@ -630,6 +632,7 @@ bool LevelIO::saveOnline(Level* level, const std::string& serverUrl, const std::
         cc->levelLoadUpdate(("Save failed! Status: " + std::to_string(state.status)).c_str());
         cc->levelLoadProgress(-1);
         emscripten_sleep(1000);
+        cc->progressbar->complete();
         return false;
     }
     
@@ -641,12 +644,14 @@ bool LevelIO::saveOnline(Level* level, const std::string& serverUrl, const std::
         cc->levelLoadUpdate(("Failed: " + response).c_str());
         cc->levelLoadProgress(-1);
         emscripten_sleep(1000);
+        cc->progressbar->complete();
         return false;
     }
     
     cc->levelLoadUpdate("Level successfully saved!");
     cc->levelLoadProgress(100);
     emscripten_sleep(1000);
+    cc->progressbar->complete();
     
     return true;
 }

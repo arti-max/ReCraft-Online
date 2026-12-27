@@ -135,7 +135,6 @@ private:
     }
     void drawGui(float partialTicks);
 
-    void mainLoop();
 
 public:
     static CrossCraft* instance;
@@ -186,6 +185,8 @@ public:
     Vec3D* getPlayerVector(float partialTicks);
     Vec3D getPlayerVectorO(float partialTicks);
 
+    void mainLoop();
+
     void run();
     void stop();
     void pause();
@@ -195,6 +196,7 @@ public:
     void grabMouse();
     void releaseMouse();
     void drawErrorScreen();
+    bool isRunning();
 
     void generateNewLevel(int width, int height, int depth);
     bool loadLevel(const char username[], int levelId);

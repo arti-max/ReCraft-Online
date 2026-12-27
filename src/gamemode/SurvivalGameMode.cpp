@@ -9,6 +9,7 @@
 SurvivalGameMode::SurvivalGameMode(CrossCraft* cc) : GameMode(cc) {}
 
 void SurvivalGameMode::apply(Level* level) {
+    if (level == nullptr) return;
     GameMode::apply(level);
 
     this->spawner = new MobSpawner(level);
@@ -78,6 +79,7 @@ float SurvivalGameMode::getReachDistance() {
 }
 
 void SurvivalGameMode::preparePlayer(Player* player) {
+    if (player == nullptr) return;
     player->inventory->slots[8] = Tile::tnt->id;
     player->inventory->count[8] = 10;
     // player->inventory->slots[0] = Tile::brownMushroom->id;
@@ -103,6 +105,7 @@ bool SurvivalGameMode::useItem(Player* player, int id) {
     }
 }
 void SurvivalGameMode::prepareLevel(Level* level) {
+    if (level == nullptr) return;
     GameMode::prepareLevel(level);
     this->cc->levelLoadUpdate("Spawning..");
     int area = level->width * level->height * level->depth / 800;

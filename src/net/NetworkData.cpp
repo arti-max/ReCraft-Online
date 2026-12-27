@@ -28,8 +28,8 @@ void NetworkData::removeEntity(int id) {
     if (it != this->entities.end()) {
         Entity* e = it->second;
         this->cc->level->removeEntity(e);
+        this->entities.erase(it);
     }
-    this->entities.erase(it);
 }
 
 void NetworkData::addplayer(NetworkPlayer* player, int id) {
@@ -41,6 +41,7 @@ void NetworkData::addplayer(NetworkPlayer* player, int id) {
     } else {
         delete it->second;
         it->second = player;
+        this->cc->level->addEntity(player);
     }
 }
 

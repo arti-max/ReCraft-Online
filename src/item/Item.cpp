@@ -49,6 +49,7 @@ void Item::render(float partialTicks, Textures* textures) {
     glBindTexture(GL_TEXTURE_2D, textures->loadTexture("terrain", GL_NEAREST));
     float brightness = this->level->getBrightness((int)this->x, (int)this->y, (int)this->z);
     float rotation = this->rot + ((float)this->hoverAnim + partialTicks) * 3.0f;
+
     glPushMatrix();
     glEnable(GL_TEXTURE_2D);
     glColor4f(brightness, brightness, brightness, 1.0f);
@@ -61,29 +62,30 @@ void Item::render(float partialTicks, Textures* textures) {
     models[this->resourceId]->generateList();
     glDisable(GL_TEXTURE_2D);
     float glow;
-    glow = (glow = (glow = std::sin(rotation / 10.0F) * 0.5F + 0.5F) * glow) * glow;
+    float g = std::sin(rotation / 10.0F) * 0.5F + 0.5F;
+    glow = g * g * g;
 
-        glDisable(GL_TEXTURE_2D);
-        glEnable(GL_BLEND);
-        glDisable(GL_LIGHTING);
-        glDisable(GL_ALPHA_TEST);
-        
-        glBlendFunc(GL_SRC_ALPHA, GL_ONE); 
-        
-        glDepthMask(GL_FALSE); 
-        
-        glColor4f(1.0f, 1.0f, 1.0f, glow * 0.4f); 
-        glPushMatrix();
-        
-        models[this->resourceId]->generateList();
-        
-        glPopMatrix();
-        
-        glDepthMask(GL_TRUE);
-        glEnable(GL_ALPHA_TEST);
-        glEnable(GL_ALPHA_TEST);
-        glDisable(GL_BLEND);
-        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glDisable(GL_TEXTURE_2D);
+    glEnable(GL_BLEND);
+    glDisable(GL_LIGHTING);
+    glDisable(GL_ALPHA_TEST);
+    
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE); 
+    
+    glDepthMask(GL_FALSE); 
+    
+    glColor4f(1.0f, 1.0f, 1.0f, glow * 0.4f); 
+    glPushMatrix();
+    
+    models[this->resourceId]->generateList();
+    
+    glPopMatrix();
+    
+    glDepthMask(GL_TRUE);
+    glEnable(GL_ALPHA_TEST);
+    glEnable(GL_ALPHA_TEST);
+    glDisable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
     glPopMatrix();
     glEnable(GL_TEXTURE_2D);

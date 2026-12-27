@@ -9,8 +9,12 @@
 extern "C" void initialize_gl4es();
 
 int main() {
+    setenv("LIBGL_ES", "3", 1);
+    setenv("LIBGL_VAO", "1", 1);
     setenv("LIBGL_USEVBO", "1", 1);
-    setenv("LIBGL_BATCH", "1", 1);
+    setenv("LIBGL_BATCH", "20000", 1);
+    setenv("LIBGL_NOERROR", "1", 1);
+    setenv("LIBGL_AVOID16BITS", "1", 1);
     
     GC_INIT();
     GC_add_roots(&CrossCraft::instance, &CrossCraft::instance + 1);
@@ -32,4 +36,3 @@ int main() {
     
     return 0;
 }
- 

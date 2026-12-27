@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ReCraft</title>
-    
+
     <!-- Предзагрузка текстур -->
     <link rel="preload" as="image" href="terrain.png">
     <link rel="preload" as="image" href="char.png">
@@ -15,7 +15,7 @@
     <link rel="preload" as="image" href="default.png">
     <link rel="preload" as="image" href="clouds.png">
     <link rel="preload" as="image" href="gui.png">
-    
+
     <style>
         /* === ГЛОБАЛЬНЫЙ ФИКС ПРОКРУТКИ === */
         * {
@@ -23,7 +23,7 @@
         }
 
         /* === ОРИГИНАЛЬНЫЙ СТИЛЬ MINECRAFT (2010) === */
-        
+
         body, html {
             border: none;
             margin: 0;
@@ -34,9 +34,9 @@
             background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('rock.png');
             background-repeat: repeat;
             /* Увеличиваем текстуру */
-            background-size: 96px 96px; 
+            background-size: 96px 96px;
             image-rendering: pixelated;
-            
+
             font-weight: normal;
             font-family: sans-serif;
             height: 100%;
@@ -56,7 +56,7 @@
             margin-left: auto;
             margin-right: auto;
             /* Ставим ширину чуть больше канваса, чтобы текст не прилипал к краям на узких экранах */
-            max-width: 1024px; 
+            max-width: 1024px;
             width: 100%;
             text-align: left;
             padding: 0 10px; /* Безопасные отступы по краям */
@@ -78,12 +78,12 @@
             position: fixed;
             bottom: 0;
             right: 0;
-            background: rgba(0,0,0,0.5); 
+            background: rgba(0,0,0,0.5);
         }
         */
 
         /* === ТЕХНИЧЕСКИЕ СТИЛИ ДЛЯ ВЕБ-КЛИЕНТА === */
-        
+
         #app {
             width: 1024px;
             height: 576px;
@@ -147,13 +147,13 @@
             background-color: #555;
             border-bottom: 3px solid #000;
             /* Фон панели: градиент + текстура земли (как на главной) */
-            background-image: 
-                linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%), 
+            background-image:
+                linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%),
                 url('dirt.png');
             background-repeat: repeat-x, repeat;
             background-size: auto, 64px 64px;
             image-rendering: pixelated;
-            
+
             position: relative;
             z-index: 2000; /* Выше чем игра */
             display: flex;
@@ -168,7 +168,7 @@
             display: flex;
             align-items: center;
         }
-        
+
         #toppanel .links {
             font-size: 13px;
             line-height: 1.4;
@@ -176,7 +176,7 @@
             text-shadow: 1px 1px 0 #000;
             flex-grow: 1;
         }
-        
+
         #toppanel .login-panel {
             font-size: 13px;
             font-weight: bold;
@@ -190,7 +190,7 @@
         #toppanel a { text-decoration: underline; cursor: pointer; }
         #toppanel a:link { color: #aaf; }
         #toppanel a:hover { color: #fff; }
-        
+
         #toppanel .donate-btn { margin-left: 10px; }
 
         /* Скрываем ресурсы */
@@ -202,8 +202,8 @@
         <!-- Логотип -->
         <div class="logo-container">
             <a href="{{ url_for('index') }}">
-                <img src="{{ url_for('static', filename='img/crosscraftlogo.png') }}" 
-                     alt="ReCraft" 
+                <img src="{{ url_for('static', filename='img/crosscraftlogo.png') }}"
+                     alt="ReCraft"
                      style="height: 40px; image-rendering: pixelated; vertical-align: middle; border: none;">
             </a>
         </div>
@@ -212,24 +212,24 @@
         <div class="links">
             <span>
                 {{ total_servers }} servers, {{ total_registered }} registered, {{ total_purchased }} purchases.
-            </span> 
+            </span>
             <br>
-            <a href="{{ url_for('index') }}">Home</a>, 
-            <a href="{{ url_for('about') }}">About</a>, 
-            <a href="#">Dev blog</a>, 
+            <a href="{{ url_for('index') }}">Home</a>,
+            <a href="{{ url_for('about') }}">About</a>,
+            <a href="#">Dev blog</a>,
             <a href="{{ url_for('server_list_page') }}">Community</a>
         </div>
 
         <!-- Профиль пользователя -->
         <div class="login-panel">
             {% if current_user.is_authenticated %}
-                Logged in as&nbsp;<a href="{{ url_for('profile') }}" style="color: #ffffaa;">{{ current_user.username }}</a>. 
+                Logged in as&nbsp;<a href="{{ url_for('profile') }}" style="color: #ffffaa;">{{ current_user.username }}</a>.
                 [ <a href="{{ url_for('logout') }}"> Log out </a> ]
             {% else %}
-                Not logged in. 
+                Not logged in.
                 [ <a href="{{ url_for('login') }}"> Log in </a> ]
             {% endif %}
-            
+
             <span class="donate-btn">
                 <a href="https://dalink.to/poly9a" target="_blank">
                     <img src="{{ url_for('static', filename='img/btn_donate_SM.gif') }}" border="0" alt="Donate">
@@ -237,10 +237,10 @@
             </span>
         </div>
     </div>
-    
-    
+
+
     <div id="content">
-        
+
         <br><br>
         <h1>Survival Mode Test</h1>
         <br>
@@ -251,7 +251,7 @@
                 You won't be able to save unless you log in.
             </font>
         </center>
-        
+
         <br>
 
         <!-- ИГРОВОЙ КОНТЕЙНЕР (Заменяет Applet) -->
@@ -262,25 +262,25 @@
             </div>
             <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
         </div>
-        
+
         <br>
-        
+
         <br>
-        
+
         <h2>Thank you for testing survival mode.</h2>
         <p id="random-message"></p>
         <!-- TODO: random msgs-->
         <!-- Hey, did you know that yetis do exist?-->
-        
+
         <!-- Консоль отладки (скрыта) -->
         <div id="output"></div>
 
     </div>
 
     <div id="footer">
-        Copyright 2025-2026 ReCraft. 
-        <a href="#">Terms and conditions</a>. 
-        <a href="#">Credits</a>. 
+        Copyright 2025-2026 ReCraft.
+        <a href="#">Terms and conditions</a>.
+        <a href="#">Credits</a>.
         For support, dm<a href="#"> artinzz_ in discord</a>
     </div>
 
@@ -342,7 +342,7 @@
         function resizeGame() {
         const wrapper = document.getElementById('content');
         const windowWidth = window.innerWidth;
-        
+
         // Если экран меньше 1024px, масштабируем весь контент вниз
         if (windowWidth < 1044) { // 1024 + margin
             let scale = windowWidth / 1044;
@@ -396,7 +396,7 @@
         const windowHeight = window.innerHeight;
 
         if (windowWidth < targetWidth + 20) {
-            targetWidth = windowWidth - 20; 
+            targetWidth = windowWidth - 20;
             targetHeight = Math.floor(targetWidth / aspectRatio);
             console.log("Mobile device detected, resizing to:", targetWidth, targetHeight);
         }
@@ -413,7 +413,7 @@
         // Ждем загрузки всех изображений
         let imagesToLoad = ['terrain', 'char', 'dirt', 'rock', 'rock2', 'water', 'default', 'clouds', '/gui/gui.png', '/gui/icons.png'];
         let loadedCount = 0;
-        
+
         function checkAllImagesLoaded() {
             loadedCount++;
             console.log(`Loaded image ${loadedCount}/${imagesToLoad.length}`);
@@ -446,7 +446,7 @@
             canvas: canvas,
             preRun: [],
             postRun: [],
-            
+
             print: (function() {
                 var element = document.getElementById('output');
                 if (element) element.innerHTML = '';
@@ -459,10 +459,14 @@
                     }
                 };
             })(),
-            
+
             printErr: function(text) {
                 if (arguments.length > 1) text = Array.prototype.slice.call(arguments).join(' ');
                 console.error(text);
+            },
+
+            onAbort: function(what) {
+                console.error("FATAL ABORT REASON:", what);
             },
 
             onRuntimeInitialized: async function() {
@@ -480,37 +484,37 @@
                 } catch(e) {
                     console.error("Failed to hook emscripten_sleep:", e);
                 }
-                
+
                 const loadingScreen = document.getElementById('loading-screen');
                 if (loadingScreen) {
                     loadingScreen.style.display = 'none';
                 }
 
                 console.log('WebAssembly runtime initialized');
-                
+
                 try {
                     await Module.ccall('testAsyncify', 'void', [], [], {async: true});
                 } catch (e) {
                     console.error('Asyncify test failed', e);
                 }
-                
+
                 console.log('Calling setAppletParams with:', username, sessionid);
                 try {
                     console.log(`Setting params: ${targetWidth}x${targetHeight}`);
-                    Module.ccall('setAppletParams', 'void', 
+                    Module.ccall('setAppletParams', 'void',
                         ['string', 'string', 'string', 'number', 'number', 'number'],
                         [username || "", sessionid || "", loadmapUser || "", (parseInt(loadmapId) >= 0 && parseInt(loadmapId) <= 4 ? parseInt(loadmapId) : -1 ), targetWidth, targetHeight, 0]
                     );
-                    
+
                     if (server && port > 0) {
                         Module.ccall('setServerParams', null, ['string', 'number'], [server, port]);
                     }
                 } catch (e) {
                     console.error('Error calling setAppletParams:', e);
                 }
-                
+
                 await new Promise(resolve => setTimeout(resolve, 100));
-                
+
                 console.log('Starting applet...');
                 try {
                     await Module.ccall('startApplet', 'void', [], [], {async: true});
@@ -531,19 +535,19 @@
                 }
             }
         }
-        
+
         window.onerror = function(event, source, lineno, colno, error) {
             console.error("Global error caught:", error);
-            
+
             try {
                 if (Module && Module.pauseMainLoop) Module.pauseMainLoop();
             } catch(e) {}
 
             var msg = event.toString();
             if (error && error.message) msg = error.message;
-            
+
             var app = document.getElementById('app');
-            
+
             var errorHtml = `
                 <div style="
                     position: absolute;
@@ -564,14 +568,14 @@
                     cursor: default;
                 ">
                     <div style="
-                        font-size: 24px; 
-                        margin-bottom: 20px; 
+                        font-size: 24px;
+                        margin-bottom: 20px;
                         text-shadow: 2px 2px 0px #000;
                         font-weight: bold;
                     ">Runtime Error</div>
-                    
+
                     <div style="
-                        font-size: 14px; 
+                        font-size: 14px;
                         color: #cccccc;
                         text-shadow: 1px 1px 0px #000;
                         max-width: 80%;
@@ -579,10 +583,10 @@
                     ">${msg}</div>
                 </div>
             `;
-            
+
             app.style.position = 'relative';
             app.innerHTML += errorHtml;
-            
+
             return true;
         };
 

@@ -1,4 +1,5 @@
 #include "Progressbar.hpp"
+#include "emscripten/emscripten.h"
 #include "render/Textures.hpp"
 #include "render/Tessellator.hpp"
 #include "gui/Font.hpp"
@@ -24,13 +25,8 @@ void Progressbar::startProgressBar(std::string& title) {
     }
     int screenWidth = this->width * 240 / this->height;
     int screenHeight = this->height * 240 / this->height;
-    glClear(GL_DEPTH_BUFFER_BIT);
-    glMatrixMode(GL_PROJECTION);
-    glLoadIdentity();
-    glOrtho(0.0f, (double)screenWidth, (double)screenHeight, 0.0f, 100.0f, 300.0f);
-    glMatrixMode(GL_MODELVIEW);
-    glLoadIdentity();
-    glTranslatef(0.0f, 0.0f, -200.0f);
+    this->doRender = true;
+    this->render();
 }
 
 void Progressbar::updateProgressStatus(std::string& status) {
@@ -41,17 +37,31 @@ void Progressbar::updateProgressState(int progress) {
     if (progress == this->lastProgress) {
         return;
     }
-    int curH = this->height > 0 ? this->height : (CrossCraft::instance->height > 0 ? CrossCraft::instance->height : 480);
-    int curW = this->width > 0 ? this->width : (CrossCraft::instance->width > 0 ? CrossCraft::instance->width : 640);
 
     if (std::abs(progress - this->lastProgress) < 2 && progress != 100 && progress != 0) {
         return;
     }
     this->lastProgress = progress;
-    
+}
+
+void Progressbar::render() {
+    if (!this->doRender) return;
+
+    int curH = this->height > 0 ? this->height : (CrossCraft::instance->height > 0 ? CrossCraft::instance->height : 480);
+    int curW = this->width > 0 ? this->width : (CrossCraft::instance->width > 0 ? CrossCraft::instance->width : 640);
+
     int screenWidth = curW * 240 / curH;
     int screenHeight = curH * 240 / curH;
 
+    // setup camera
+    glClear(GL_DEPTH_BUFFER_BIT);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glOrtho(0.0f, (double)screenWidth, (double)screenHeight, 0.0f, 100.0f, 300.0f);
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+    glTranslatef(0.0f, 0.0f, -200.0f);
+    // render progressbar: 
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     Tessellator& t = Tessellator::getInstance();
     glEnable(GL_TEXTURE_2D);
@@ -66,7 +76,7 @@ void Progressbar::updateProgressState(int progress) {
     t.vertexUV(0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     t.end();
     
-    if (progress >= 0) {
+    if (this->lastProgress >= 0) {
         glDisable(GL_TEXTURE_2D);
         int barX = screenWidth / 2 - 50;
         int barY = screenHeight / 2 + 16;
@@ -86,20 +96,21 @@ void Progressbar::updateProgressState(int progress) {
         // glColor3f(128.0f / 255.0f, 255.0f / 255.0f, 128.0f / 255.0f);
         t.vertex(barX, barY, 0.0f);
         t.vertex(barX, barY + barHeight, 0.0f);
-        t.vertex(barX + progress, barY + barHeight, 0.0f);
-        t.vertex(barX + progress, barY, 0.0f);
+        t.vertex(barX + this->lastProgress, barY + barHeight, 0.0f);
+        t.vertex(barX + this->lastProgress, barY, 0.0f);
         t.end();
         
 
         glEnable(GL_TEXTURE_2D);
     }
     
-    this->font->drawShadow(this->title, (screenWidth - this->font->width(this->title)) / 2, screenHeight / 2 - 4 - 16, 0xFFFFFF);
-    this->font->drawShadow(this->status, (screenWidth - this->font->width(this->status)) / 2, screenHeight / 2 - 4 + 8, 0xFFFFFF);
-    
-    glfwSwapBuffers(CrossCraft::instance->window);
+    this->font->drawShadow(this->title, (screenWidth - this->font->width(this->title)) / 2, static_cast<float>(screenHeight) / 2 - 4 - 16, 0xFFFFFF);
+    this->font->drawShadow(this->status, (screenWidth - this->font->width(this->status)) / 2, static_cast<float>(screenHeight) / 2 - 4 + 8, 0xFFFFFF);
+}
 
+void Progressbar::complete() {
 #ifdef __EMSCRIPTEN__
-    emscripten_sleep(1);
-#endif 
+        emscripten_sleep(10);
+#endif
+        this->doRender = false;
 }

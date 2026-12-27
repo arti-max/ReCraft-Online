@@ -1,6 +1,13 @@
 {
+    "cmake.generator": "Ninja",
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "cmake.configureArgs": [
+        "-DCMAKE_TOOLCHAIN_FILE=/usr/lib/emscripten/cmake/Modules/Platform/Emscripten.cmake"
+    ],
     "files.associations": {
         "*.embeddedhtml": "html",
+        "*.hpp": "cpp",
+        "*.h": "c",
         "vector": "cpp",
         "cmath": "cpp",
         "string": "cpp",
@@ -56,5 +63,5 @@
         "typeinfo": "cpp",
         "variant": "cpp",
         "functional": "cpp"
-    },
+    }
 }

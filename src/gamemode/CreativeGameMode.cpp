@@ -12,6 +12,7 @@ CreativeGameMode::CreativeGameMode(CrossCraft* cc) : GameMode(cc) {
 }
 
 void CreativeGameMode::apply(Level* level) {
+    if (level == nullptr) return;
     GameMode::apply(level);
 
     level->growTrees = false;
@@ -29,6 +30,7 @@ bool CreativeGameMode::isSurvival() {
 }
 
 void CreativeGameMode::apply(Player* player) {
+    if (player == nullptr) return;
     // Logger::logf(PREFIX_DEBUG, "Player: %i", (player != nullptr ? 1 : 0));
     for (int slot = 0; slot < 9; slot++) {
         player->inventory->count[slot] = 1;

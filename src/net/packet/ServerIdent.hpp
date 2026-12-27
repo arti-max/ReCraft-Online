@@ -1,4 +1,5 @@
 #pragma once
+#include <string>
 #include "net/packet/Packet.hpp"
 
 class ServerIdentificationPacket : public Packet {

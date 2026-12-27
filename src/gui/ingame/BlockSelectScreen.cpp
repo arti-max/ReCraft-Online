@@ -19,8 +19,8 @@ void BlockSelectScreen::render(int xMouse, int yMouse) {
     glDisable(GL_DEPTH_TEST); 
     this->fillGradient(this->width/2-120, 30, this->width/2+120, 180, -1878719232, -1070583712);
     this->drawCenteredString("Select block", this->width/2, 40, 0xFFFFFFFF);
-    int startX = this->width/2-24*4;
-    int startY = this->height/2-24*2;
+    int startX = this->width/2-28*4;
+    int startY = this->height/2-30*2;
     Tessellator& t = Tessellator::getInstance();
 
     int index = -1;
@@ -28,14 +28,14 @@ void BlockSelectScreen::render(int xMouse, int yMouse) {
     int relativeY = yMouse - startY;
     int col = relativeX / 24;
     int row = relativeY / 24;
-    index = row * 8 + col;
+    index = row * 9 + col;
     if (relativeX < 0 || relativeY < 0) index=-1;
-    if (col >= 8) index=-1;
-    if (index >= this->blocks.size()) index=-1;
+    if (col >= 9) index=-1;
+    if (index >= Data::allowedTiles.size()) index=-1;
 
     if (index >= 0) {
-        int tileX = startX + (index % 8) * 24;
-        int tileY = startY + (index / 8) * 24;
+        int tileX = startX + (index % 9) * 24;
+        int tileY = startY + (index / 9) * 24;
         this->fillGradient(tileX, tileY, tileX+24, tileY+24, -1862270977, -1056964609);
     }
 
@@ -49,9 +49,9 @@ void BlockSelectScreen::render(int xMouse, int yMouse) {
     glEnable(GL_COLOR_MATERIAL);
 
 
-    for (int i=0; i<this->blocks.size(); i++) {
-        int tileX = startX + (i % 8) * 24;
-        int tileY = startY + (i / 8) * 24;
+    for (int i=0; i<Data::allowedTiles.size(); i++) {
+        int tileX = startX + (i % 9) * 24;
+        int tileY = startY + (i / 9) * 24;
         glPushMatrix();
         glTranslatef(tileX+12.0f, tileY+12.0f, -50.0f);
         if (i == index) {
@@ -65,7 +65,7 @@ void BlockSelectScreen::render(int xMouse, int yMouse) {
         glScalef(-1.0f, -1.0f, -1.0f);
         
         t.begin();
-        Tile::tiles[this->blocks[i]]->render(t, this->cc->level, -2, 0, 0);
+        Tile::tiles[Data::allowedTiles[i]->id]->render(t, this->cc->level, -2, 0, 0);
         t.end();
         
         glPopMatrix();
@@ -93,15 +93,15 @@ void BlockSelectScreen::mouseClicked(int x, int y, int button) {
 }
 
 int BlockSelectScreen::getBlockAt(int x, int y) {
-    int startX = this->width/2-24*4;
-    int startY = this->height/2-24*2;
+    int startX = this->width/2-28*4;
+    int startY = this->height/2-30*2;
     int relativeX = x - startX;
     int relativeY = y - startY;
     if (relativeX < 0 || relativeY < 0) return -1;
     int col = relativeX / 24;
     int row = relativeY / 24;
-    if (col >= 8) return -1;
-    int index = row * 8 + col;
-    if (index >= this->blocks.size()) return -1;
-    return this->blocks[index];
+    if (col >= 9) return -1;
+    int index = row * 9 + col;
+    if (index >= Data::allowedTiles.size()) return -1;
+    return Data::allowedTiles[index]->id;
 }

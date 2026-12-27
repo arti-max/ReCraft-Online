@@ -117,7 +117,7 @@ void Hud::render(Player* player, Level* level, float partialTicks) {
         int tileId = player->inventory->slots[i];
         int count = player->inventory->count[i];
         int popTime = player->inventory->popTime[i];
-        if (tileId > 0 && Tile::tiles[tileId] != nullptr) {
+        if (tileId > 0 && tileId < 256 && Tile::tiles[tileId] != nullptr) {
             float itemX = this->width / 2 - 90 + i * 20;
             float itemY = this->height - 16;
 
@@ -163,6 +163,5 @@ void Hud::render(Player* player, Level* level, float partialTicks) {
             glPopMatrix();
         }
     }
-    
     
 }

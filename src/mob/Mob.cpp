@@ -223,7 +223,8 @@ void Mob::render(float partialTicks, Textures* textures) {
             if (hurtAngle < 0.0f) {
                 hurtAngle = 0.0f;
             } else {
-                hurtAngle = (float)std::sin((hurtAngle /= (float)this->hurtDuration) * hurtAngle * hurtAngle * hurtAngle * M_PI) * 14.0f;
+                hurtAngle /= (float)this->hurtDuration;
+                hurtAngle = (float)std::sin(hurtAngle * hurtAngle * hurtAngle * hurtAngle * M_PI) * 14.0f;
             }
 
             float hurtData = 0.0f;
