@@ -1,7 +1,13 @@
 name: Test
-on: workflow_dispatch
+
+on:
+  push:
+    branches: [ dev, main ]
+  workflow_dispatch:
+
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "ok"
+      - name: Ping
+        run: echo "ok"
