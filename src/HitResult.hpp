@@ -1,8 +1,6 @@
 #pragma once
 #include "model/Vec3D.hpp"
-
-class Entity;
-#include "player/Player.hpp"
+#include "Entity.hpp"
 
 class HitResult {
 public:
@@ -21,19 +19,19 @@ public:
     HitResult(Entity* e) :
         entityPos(1), e(e) {}
 
-    bool isCloserThan(Player* player, HitResult* o, int editMode) {
-        float dist = this->distanceTo(player, 0);
-        float dist2 = o->distanceTo(player, 0);
+    bool isCloserThan(Entity* target, HitResult* o, int editMode) {
+        float dist = this->distanceTo(target, 0);
+        float dist2 = o->distanceTo(target, 0);
         if (dist < dist2) {
             return true;
         } else {
-            dist = this->distanceTo(player, editMode);
-            dist2 = o->distanceTo(player, editMode);
+            dist = this->distanceTo(target, editMode);
+            dist2 = o->distanceTo(target, editMode);
             return dist < dist2;
         }
     }
 private:
-    float distanceTo(Player* player, int editMode){
+    float distanceTo(Entity* target, int editMode){
         int prevX = this->x;
         int prevY = this->y;
         int prevZ = this->z;
@@ -46,9 +44,9 @@ private:
             if (this->f == 5) ++prevX;
         }
 
-        float motionX = (float)prevX - player->x;
-        float motionY = (float)prevY - player->y;
-        float motionZ = (float)prevZ - player->z;
+        float motionX = (float)prevX - target->x;
+        float motionY = (float)prevY - target->y;
+        float motionZ = (float)prevZ - target->z;
         return motionX*motionX + motionY*motionY + motionZ*motionZ;
     }
 };

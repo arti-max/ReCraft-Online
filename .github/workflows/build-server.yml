@@ -1,0 +1,70 @@
+name: Build ReCraftServer
+
+on:
+  push:
+    branches: [ main, dev ]
+    tags: [ 'v*' ]
+    paths:
+      - 'server/**'
+      - 'src/level/**'
+      - 'src/phys/**'
+      - 'src/util/**'
+      - 'src/sound/SoundType.cpp'
+      - 'src/item/**'
+      - 'src/Timer.cpp'
+      - 'src/Entity.cpp'
+      - 'CMakeLists.txt'
+      - '.github/workflows/build-server.yml'
+  pull_request:
+    branches: [ main, dev ]
+    paths:
+      - 'server/**'
+      - 'src/level/**'
+      - 'src/phys/**'
+      - 'CMakeLists.txt'
+  workflow_dispatch: # можно запускать вручную кнопкой в Actions
+
+jobs:
+  build:
+    name: Build (${{ matrix.os_name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            os_name: linux
+            artifact_path: build-server/bin/ReCraftServer
+          - os: windows-latest
+            os_name: windows
+            artifact_path: build-server/bin/Release/ReCraftServer.exe
+          - os: macos-latest
+            os_name: macos
+            artifact_path: build-server/bin/ReCraftServer
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake libcurl4-openssl-dev libssl-dev
+
+      - name: Install dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install cmake curl openssl
+
+      - name: Configure CMake
+        run: cmake -S . -B build-server -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build-server --config Release -j
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReCraftServer-${{ matrix.os_name }}
+          path: ${{ matrix.artifact_path }}

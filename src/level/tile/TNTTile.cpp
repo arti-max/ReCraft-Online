@@ -10,6 +10,9 @@ int TNTTile::getTexture(int face) {
 }
 
 void TNTTile::onDestroy(Level* level, int x, int y, int z) {
+#ifndef CC_SERVER
+    if (level->isRemote) return;
+#endif
     level->addEntity(new TNT(level, x, y, z));
 }
 

@@ -2,11 +2,14 @@
 #include "util/Random.hpp"
 #include "level/tile/Tile.hpp"
 #include "util/Logger.hpp"
-#include "player/Player.hpp"
+
+#ifndef CC_SERVER
 #include "item/TakeEntityAnim.hpp"
-#include "CrossCraft.hpp"
+#include "player/Player.hpp"
+
 
 std::vector<ItemModel*> Item::models;
+#endif
 
 Item::Item(Level* level, float x, float y, float z, int resourceId) : Entity(level) {
     this->resourceId = resourceId;
@@ -43,6 +46,12 @@ void Item::tick() {
     }
 }
 
+int Item::getResourceId() {
+    return this->resourceId;
+}
+
+
+#ifndef CC_SERVER
 void Item::render(float partialTicks, Textures* textures) {
     Entity::render(partialTicks, textures);
     Tessellator& t = Tessellator::getInstance();
@@ -99,10 +108,6 @@ void Item::playerTouch(Player* player) {
     }
 }
 
-int Item::getResourceId() {
-    return this->resourceId;
-}
-
 void Item::initModels() {
     if (!models.empty()) return;
 
@@ -115,3 +120,5 @@ void Item::initModels() {
         }
     }
 }
+
+#endif

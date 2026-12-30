@@ -79,40 +79,6 @@ std::vector<Entity*> EntityMesh::getEntities(Entity* ignore, const AABB& box) {
     return this->getEntities(ignore, box.x0, box.y0, box.z0, box.x1, box.y1, box.z1, this->tmp);
 }
 
-void EntityMesh::render(Vec3D vec, Frustum& frustum, Textures* textures, float partialTicks) {
-    for (int x = 0; x < this->width; ++x) {
-        float minX = (float)((x << 4) - 2);
-        float maxX = (float)(((x + 1) << 4) + 2);
-
-        for (int y = 0; y < this->depth; ++y) {
-            float minY = (float)((y << 4) - 2);
-            float maxY = (float)(((y + 1) << 4) + 2);
-
-            for (int z = 0; z < this->height; ++z) {
-                std::vector<Entity*> entityRow = this->grid[(y * this->height + z) * this->width + x];
-                if (entityRow.size() != 0) {
-                    float minZ = (float)((z << 4) - 2);
-                    float maxZ = (float)(((z + 1) << 4) + 2);
-
-                    bool isVisible = frustum.cubeInFrustum(minX, minY, minZ, maxX, maxY, maxZ);
-                    bool isFullyVisible = isVisible && frustum.cubeFullyInFrustum(minX, minY, minZ, maxX, maxY, maxZ);
-
-                    if (isVisible) {
-                        for (int i = 0; i < entityRow.size(); ++i) {
-                            Entity* e = entityRow[i];
-                            if ((isFullyVisible || frustum.isVisible(e->bb)) && e && !e->removed) {
-                                if (e->shouldRender(vec)) {
-                                    e->render(partialTicks, textures);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
 void EntityMesh::tickAll() {
     if (!this->entitiesToAdd.empty()) {
         for (Entity* e : this->entitiesToAdd) {
@@ -188,3 +154,43 @@ int EntityMesh::getMobCount() {
 
     return cnt;
 }
+
+// Render logic:
+
+#ifndef CC_SERVER
+
+void EntityMesh::render(Vec3D vec, Frustum& frustum, Textures* textures, float partialTicks) {
+    for (int x = 0; x < this->width; ++x) {
+        float minX = (float)((x << 4) - 2);
+        float maxX = (float)(((x + 1) << 4) + 2);
+
+        for (int y = 0; y < this->depth; ++y) {
+            float minY = (float)((y << 4) - 2);
+            float maxY = (float)(((y + 1) << 4) + 2);
+
+            for (int z = 0; z < this->height; ++z) {
+                std::vector<Entity*> entityRow = this->grid[(y * this->height + z) * this->width + x];
+                if (entityRow.size() != 0) {
+                    float minZ = (float)((z << 4) - 2);
+                    float maxZ = (float)(((z + 1) << 4) + 2);
+
+                    bool isVisible = frustum.cubeInFrustum(minX, minY, minZ, maxX, maxY, maxZ);
+                    bool isFullyVisible = isVisible && frustum.cubeFullyInFrustum(minX, minY, minZ, maxX, maxY, maxZ);
+
+                    if (isVisible) {
+                        for (int i = 0; i < entityRow.size(); ++i) {
+                            Entity* e = entityRow[i];
+                            if ((isFullyVisible || frustum.isVisible(e->bb)) && e && !e->removed) {
+                                if (e->shouldRender(vec)) {
+                                    e->render(partialTicks, textures);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+#endif

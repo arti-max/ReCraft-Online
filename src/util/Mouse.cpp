@@ -17,37 +17,54 @@ GLFWwindow* Mouse::window = nullptr;
 #include <emscripten.h>
 #include <emscripten/html5.h>
 
+static void scaleToCanvas(double& x, double& y) {
+    double cssW = 0, cssH = 0;
+    emscripten_get_element_css_size("#canvas", &cssW, &cssH);
+    int canvasW = 0, canvasH = 0;
+    emscripten_get_canvas_element_size("#canvas", &canvasW, &canvasH);
+
+    if (cssW > 0.0 && cssH > 0.0 && canvasW > 0 && canvasH > 0) {
+        x = x * (static_cast<double>(canvasW) / cssW);
+        y = y * (static_cast<double>(canvasH) / cssH);
+    }
+}
+
 size_t Mouse::getQueueSize() {
     return events.size();
 }
 
 EM_BOOL Mouse::mouseDownCallback(int eventType, const EmscriptenMouseEvent *e, void *userData) {
     if (Mouse::queue_locked) return EM_TRUE;
-    // Добавляем событие нажатия в очередь
+    double x = e->targetX;
+    double y = e->targetY;
+    scaleToCanvas(x, y);
+
     MouseEvent event;
     event.button = e->button;
-    event.state = true;  // Нажатие
-    event.x = e->targetX;
-    event.y = e->targetY;
+    event.state = true;
+    event.x = x;
+    event.y = y;
     event.dwheel = 0.0;
     Mouse::events.push(event);
-    
     return EM_TRUE;
 }
 
 EM_BOOL Mouse::mouseUpCallback(int eventType, const EmscriptenMouseEvent *e, void *userData) {
     if (Mouse::queue_locked) return EM_TRUE;
-    // Добавляем событие отпускания в очередь
+    double x = e->targetX;
+    double y = e->targetY;
+    scaleToCanvas(x, y);
+
     MouseEvent event;
     event.button = e->button;
-    event.state = false;  // Отпускание
-    event.x = e->targetX;
-    event.y = e->targetY;
+    event.state = false;
+    event.x = x;
+    event.y = y;
     event.dwheel = 0.0;
     Mouse::events.push(event);
-    
     return EM_TRUE;
 }
+
 
 EM_BOOL Mouse::mouseWheelCallback(int eventType, const EmscriptenWheelEvent *e, void *userData) {
     // if (!Mouse::isGrabbed()) {
@@ -71,13 +88,12 @@ EM_BOOL Mouse::mouseClickCallback(int eventType, const EmscriptenMouseEvent *e, 
 
 EM_BOOL Mouse::mouseMoveCallback(int eventType, const EmscriptenMouseEvent *e, void *userData) {
     if (Mouse::grabbed) {
-        // В режиме pointer lock используем movementX/Y
         Mouse::deltaX += e->movementX;
         Mouse::deltaY += e->movementY;
     } else {
-        // Обычное движение мыши
         double newX = e->targetX;
         double newY = e->targetY;
+        scaleToCanvas(newX, newY);
         Mouse::deltaX = newX - Mouse::mouseX;
         Mouse::deltaY = newY - Mouse::mouseY;
         Mouse::mouseX = newX;

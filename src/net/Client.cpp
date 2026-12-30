@@ -3,7 +3,7 @@
 
 std::string getWebSocketCloseReason(int code) {
     switch (code) {
-        case 1000: return "Connection closed normally.";
+        case 1000: return "Connection closed.";
         case 1001: return "The server is going away.";
         case 1002: return "Protocol error.";
         case 1003: return "Unsupported data.";

@@ -19,6 +19,6 @@ public:
     void tick() override;
 protected:
     void buttonClicked(Button* btn) override;
-    void keyPressed(char c, int key) override;
+    void keyPressed(unsigned int c, int key) override;
     void render(int xMouse, int yMouse) override;
 };

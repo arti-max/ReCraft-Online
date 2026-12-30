@@ -18,6 +18,27 @@
 
 CrossCraft* CrossCraft::instance = nullptr;
 
+LoopMode currentMode = LoopMode::RAF;
+LoopMode desiredMode = LoopMode::RAF;
+
+void rafCallback(void* arg) {
+    CrossCraft* cc = static_cast<CrossCraft*>(arg);
+    if (!cc->isRunning()) {
+        emscripten_cancel_main_loop();
+        cc->destroy();
+        return;
+    }
+
+    if (desiredMode != currentMode) {
+        emscripten_cancel_main_loop();
+        currentMode = desiredMode;
+        cc->runSleepLoop();
+        return;
+    }
+
+    cc->mainLoop();
+}
+
 CrossCraft::CrossCraft(const char* canvas, int w, int h, bool fs) :
     width(w),
     height(h),
@@ -239,17 +260,42 @@ void CrossCraft::run() {
     this->lastFpsTime = emscripten_get_now();
 
 #ifdef __EMSCRIPTEN__
-    while (this->running) {
-        this->mainLoop();
-        emscripten_sleep(0);
+    if (desiredMode == LoopMode::RAF) {
+        this->runRafLoop();
+    } else {
+        this->runSleepLoop();
     }
-    this->destroy();
 #else
     while (this->running) {
         this->mainLoop();
     }
     this->destroy();
 #endif
+}
+
+void CrossCraft::runRafLoop() {
+    currentMode = LoopMode::RAF;
+    emscripten_set_main_loop_arg(rafCallback, this, 0, 0);
+}
+
+void CrossCraft::runSleepLoop() {
+    currentMode = LoopMode::SLEEP;
+    while (this->running) {
+        if (desiredMode != currentMode) {
+            currentMode = desiredMode;
+            this->runRafLoop();
+            return;
+        }
+
+        this->mainLoop();
+    #ifdef __EMSCRIPTEN__
+        emscripten_sleep(0);
+    #endif
+    }
+
+    if(!this->running) {
+        this->destroy();
+    }
 }
 
 bool CrossCraft::isRunning() {
@@ -290,10 +336,10 @@ void CrossCraft::mainLoop() {
         this->render(this->timer->partialTicks);
         this->checkGlError("Post render");
     }
-    this->progressbar->render();
+    if (!this->inErrorState) this->progressbar->render();
     glfwSwapBuffers(window);
     ++this->frames;
-    glfwPollEvents();
+    glfwPollEvents(); 
 
     double now = emscripten_get_now();
     if (now >= this->lastFpsTime + 1000.0) {
@@ -302,6 +348,12 @@ void CrossCraft::mainLoop() {
         Chunk::updates = 0;
         this->frames = 0; 
         this->lastFpsTime += 1000.0;
+    }
+
+    if (this->settings->rafLoop == true) {
+        desiredMode = LoopMode::RAF;
+    } else {
+        desiredMode = LoopMode::SLEEP;
     }
 }
 
@@ -992,6 +1044,7 @@ void CrossCraft::drawGui(float partialTicks) {
     glPopMatrix();
     this->checkGlError("GUI: Draw selected");
     this->font->drawShadow(VERSION_STRING, 2, 2, 0xFFFFFF);
+    // this->font->drawShadow("Русское, лол!!!!", 2, 32, 0xFFFFFF);
     if (this->settings->showFPS) {
         // Оно роняет фпс сильно
         // size_t maxMemory = emscripten_get_heap_max();

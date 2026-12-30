@@ -1,0 +1,11 @@
+CompileFlags:
+  CompilationDatabase: "../build-server"
+  Add:
+    - "-std=c++17"
+  Remove:
+    - "--target=wasm32-unknown-emscripten"
+    - "-nostdinc++"
+    - "-DEMSCRIPTEN=1"
+    - "-D__EMSCRIPTEN__=1"
+    - "-D__wasi__=1"
+    - "-I/home/poly9a/.cache/emscripten/**"

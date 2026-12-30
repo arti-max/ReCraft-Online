@@ -16,7 +16,7 @@ protected:
     virtual void fillGradient(int x0, int y0, int x1, int y1, int col1, int col2);
     virtual void mouseClicked(int x, int y, int mbtn);
     virtual void buttonClicked(Button* btn);
-    virtual void keyPressed(char eventCharacter, int eventKey);
+    virtual void keyPressed(unsigned int cp, int eventKey);
 public:
     bool grabMouse = false;
     virtual void render(int xMouse, int yMouse);

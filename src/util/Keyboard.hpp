@@ -10,7 +10,7 @@
 struct KeyEvent {
     int key;
     bool state;
-    char character;
+    unsigned int character;
 };
 
 class Keyboard {
@@ -32,7 +32,7 @@ public:
     static bool next();
     static int getEventKey();
     static bool getEventKeyState();
-    static char getEventCharacter();
+    static unsigned int getEventCharacter();
     static bool isKeyDown(int key);
     static void enableRepeatEvents(bool enable);
     

@@ -88,14 +88,6 @@ bool LiquidTile::shouldRenderFace(Level* level, int x, int y, int z, int face) {
     return false;
 }
 
-void LiquidTile::renderFace(Tessellator& t, int x, int y, int z, int face) {
-    Tile::renderFace(t, x, y, z, face);
-    
-    if (face == 0 || face == 1) {
-        Tile::renderBackFace(t, x, y, z, face);
-    }
-}
-
 bool LiquidTile::mayPick() {
     return false;
 }
@@ -127,6 +119,18 @@ void LiquidTile::neighborChanged(Level* level, int x, int y, int z, int neighbor
     level->addToTickNextTick(x, y, z, this->tileId);
 }
 
+#ifndef CC_SERVER
+
+void LiquidTile::renderFace(Tessellator& t, int x, int y, int z, int face) {
+    Tile::renderFace(t, x, y, z, face);
+    
+    if (face == 0 || face == 1) {
+        Tile::renderBackFace(t, x, y, z, face);
+    }
+}
+
 short LiquidTile::getRenderPass() {
     return 1;
 }
+
+#endif

@@ -4,6 +4,19 @@
 #include "net/packet/ChatMessagePacket.hpp"
 #include <GLFW/glfw3.h>
 
+static void appendUtf8(std::string& out, unsigned int cp) {
+    if (cp < 0x80) {
+        out += static_cast<char>(cp);
+    } else if (cp < 0x800) {
+        out += static_cast<char>(0xC0 | (cp >> 6));
+        out += static_cast<char>(0x80 | (cp & 0x3F));
+    } else if (cp < 0x10000) {
+        out += static_cast<char>(0xE0 | (cp >> 12));
+        out += static_cast<char>(0x80 | ((cp >> 6) & 0x3F));
+        out += static_cast<char>(0x80 | (cp & 0x3F));
+    }
+}
+
 std::string trim(const std::string& str) {
     const std::string& whitespace = " \t";
     const auto strBegin = str.find_first_not_of(whitespace);
@@ -51,7 +64,7 @@ void ChatScreen::render(int xMouse, int yMouse) {
     this->drawString(textToDraw.c_str(), 4, this->height - 12, 0xE0E0E0);
 }
 
-void ChatScreen::keyPressed(char eventCharacter, int eventKey) {
+void ChatScreen::keyPressed(unsigned int eventCharacter, int eventKey) {
     if (this->inputDelay > 0) {
         return;
     }
@@ -72,11 +85,17 @@ void ChatScreen::keyPressed(char eventCharacter, int eventKey) {
     }
 
     if (eventKey == GLFW_KEY_BACKSPACE && !this->message.empty()) {
-        this->message.pop_back();
+        while (!this->message.empty() && (this->message.back() & 0xC0) == 0x80) {
+            this->message.pop_back();
+        }
+        if (!this->message.empty()) {
+            this->message.pop_back();
+        }
     }
     
-    if (isprint(eventCharacter) && this->message.length() < 64) {
-        this->message += eventCharacter;
+    if (static_cast<unsigned int>(eventCharacter) >= 0x20 &&
+        static_cast<unsigned int>(eventCharacter) != 0x7F && this->message.length() < 64) {
+        appendUtf8(this->message, eventCharacter);
     }
 }
 

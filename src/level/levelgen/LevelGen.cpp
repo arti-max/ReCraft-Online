@@ -2,8 +2,6 @@
 #include "level/levelgen/synth/OctaveNoise.hpp"
 #include "level/levelgen/synth/CombinedNoise.hpp"
 #include "level/tile/Tile.hpp"
-#include "mob/Zombie.hpp"
-#include "mob/Skeleton.hpp"
 #include <cmath>
 #include <iostream>
 #include <algorithm>

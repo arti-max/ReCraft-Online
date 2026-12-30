@@ -27,7 +27,7 @@ void ControlsScreen::buttonClicked(Button* btn) {
     }
 }
 
-void ControlsScreen::keyPressed(char eventCharacter, int eventKey) {
+void ControlsScreen::keyPressed(unsigned int eventCharacter, int eventKey) {
     if (this->key >= 0) {
         this->settings->setKey(this->key, eventKey);
         this->buttons[this->key]->msg = this->settings->getKeyName(this->key);

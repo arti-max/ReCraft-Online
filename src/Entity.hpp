@@ -10,7 +10,10 @@
 class Textures;
 class EntityMesh;
 class Level;
+
+#ifndef CC_SERVER
 class Player;
+#endif
 
 class Entity {
 protected:
@@ -86,11 +89,8 @@ public:
     virtual void moveRelative(float xa, float za, float speed);
     virtual bool isLit();
     virtual float getBrightness(float partialTicks);
-    virtual void render(float partialTicks, Textures* textures);
-    virtual void playSound(const std::string& name, float volume, float pitch);
     virtual bool intersects(float x0, float y0, float z0, float x1, float y1, float z1);
     virtual void setLevel(Level* level);
-    virtual void playerTouch(Player* player);
     virtual bool isPushable();
     virtual void push(Entity* e);
     virtual void push(float x, float y, float z);
@@ -104,9 +104,16 @@ public:
     virtual bool isUnderWater();
     virtual void hurt(Entity* e, int dmg);
     virtual EntityType getEntityType() const { return EntityType::Entity; }
+
+    virtual void setNetwork(bool network);
+
+#ifndef CC_SERVER
     virtual bool shouldRender(Vec3D vec);
     virtual bool shouldRenderAtSqrDistance(float dist);
-    virtual void setNetwork(bool network);
+    virtual void playSound(const std::string& name, float volume, float pitch);
+    virtual void render(float partialTicks, Textures* textures);
+    virtual void playerTouch(Player* player);
+#endif
 
 private:
     float randomFloat();

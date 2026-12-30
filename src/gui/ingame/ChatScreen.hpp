@@ -13,7 +13,7 @@ public:
 
     void init() override;
     void render(int xMouse, int yMouse) override;
-    void keyPressed(char eventCharacter, int eventKey) override;
+    void keyPressed(unsigned int eventCharacter, int eventKey) override;
     void tick() override;
     void onClose() override;
     void addText(std::string txt);

@@ -15,8 +15,9 @@ public:
     bool showFPS = false;
     int renderDistance = 0;
     bool viewBobbing = true;
+    bool rafLoop = false;
 
-    int settingsCount = 6;
+    int settingsCount = 7;
     KeyMap* key_forward = new KeyMap("Forward", GLFW_KEY_W);
     KeyMap* key_left = new KeyMap("Left", GLFW_KEY_A);
     KeyMap* key_back = new KeyMap("Back", GLFW_KEY_S);

@@ -150,6 +150,15 @@ HitResult* AABB::clip(Vec3D& start, Vec3D& end) {
     return result;
 }
 
+float AABB::getSize() const {
+    float x = this->x1 - this->x0;
+    float y = this->y1 - this->y0;
+    float z = this->z1 - this->z0;
+    return (x+y+z) / 3.0f;
+}
+
+#ifndef CC_SERVER
+
 void AABB::render() const {
     glBegin(GL_LINE_LOOP);
     glVertex3f(x0, y1, z0);
@@ -171,9 +180,4 @@ void AABB::render() const {
     glEnd();
 }
 
-float AABB::getSize() const {
-    float x = this->x1 - this->x0;
-    float y = this->y1 - this->y0;
-    float z = this->z1 - this->z0;
-    return (x+y+z) / 3.0f;
-}
+#endif

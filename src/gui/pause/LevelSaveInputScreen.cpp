@@ -43,7 +43,7 @@ void LevelSaveInputScreen::buttonClicked(Button* btn) {
     }
 }
 
-void LevelSaveInputScreen::keyPressed(char c, int key) {
+void LevelSaveInputScreen::keyPressed(unsigned int c, int key) {
     if (key == GLFW_KEY_BACKSPACE && this->levelName.length() > 0) {
         this->levelName = this->levelName.substr(0, this->levelName.length() - 1);
     }

@@ -13,9 +13,8 @@ private:
     bool tryFlow(Level* level, int x, int y, int z);
 public:
     LiquidTile(int id, LiquidType liquidType);
-    ~LiquidTile();
+    ~LiquidTile() = default;
     void tick(Level* level, int x, int y, int z, Random* random) override;
-    void renderFace(Tessellator& t, int x, int y, int z, int face) override;
     void neighborChanged(Level* level, int x, int y, int z, int type) override;
     bool mayPick() override;
     AABB* getAABB(int x, int y, int z) const override;
@@ -23,5 +22,10 @@ public:
     bool isSolid() override;
     LiquidType getLiquidType() override;
     float getBrightness(Level* level, int x, int y, int z) override;
+
+#ifndef CC_SERVER
     short getRenderPass() override;
+    void renderFace(Tessellator& t, int x, int y, int z, int face) override;
+#endif
+
 };

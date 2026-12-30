@@ -64,10 +64,12 @@ public:
     std::string name = "";
     std::string creator = "";
     long long creationTime = 0;
-    Entity* player = nullptr;
 
     Random* random;
+#ifndef CC_SERVER
+    Entity* player = nullptr;
     CrossCraft* cc = nullptr;
+#endif
 
     EntityMesh* emesh;
 
@@ -76,6 +78,7 @@ public:
     int zSpawn = 0;
     int rotSpawn = 0;
 
+    bool enableRandomTicks = true;
     bool isRemote = false;
     bool growTrees = false;
 
@@ -113,18 +116,25 @@ public:
     void addBanned(int x, int y, int z, int id);
     void removeBanned(int x, int y, int z, int id);
     bool isBanned(int x, int y, int z);
-    void playSound(const std::string& name, Entity* entity, float volume, float pitch);
-    void playSound(const std::string& name, float x, float y, float z, float volume, float pitch);
-    void playSound(const std::string& name, float volume, float pitch);
     void addEntity(Entity* e);
     void removeEntity(Entity* e);
     std::vector<Entity*> findEntities(Entity* e, const AABB& bbox);
-    Entity* getPlayer();
     HitResult* clip(Vec3D& start, Vec3D& end);
     Entity* findSubclassOf(EntityType type);
     bool maybeGrowTree(int x, int y, int z);
     bool isFree(AABB& box);
     void explode(Entity* e, float x, float y, float z, float radius);
+
+#ifndef CC_SERVER
+    void playSound(const std::string& name, Entity* entity, float volume, float pitch);
+    void playSound(const std::string& name, float x, float y, float z, float volume, float pitch);
+    void playSound(const std::string& name, float volume, float pitch);
+    Entity* getPlayer();
+#else
+    bool save(const char* filename);
+    bool load(const char* filename);
+    const std::vector<uint8_t>& getBlocks();
+#endif
 
 private:
     void generateMap();

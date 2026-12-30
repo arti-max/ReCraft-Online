@@ -1,49 +1,49 @@
 cmake_minimum_required(VERSION 3.16)
-project(CrossCraftWebPP)
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/build.cfg")
-    file(READ "${CMAKE_CURRENT_SOURCE_DIR}/build.cfg" BUILD_CFG_CONTENT)
-    string(REGEX MATCH "gamemode=([0-9]+)" _ ${BUILD_CFG_CONTENT})
-    set(GAMEMODE ${CMAKE_MATCH_1})
-    string(REGEX MATCH "debug=([0-9]+)" _ ${BUILD_CFG_CONTENT})
-    set(DEBUG_MODE ${CMAKE_MATCH_1})
-else()
-    set(GAMEMODE 1)
-    set(DEBUG_MODE 0)
-endif()
-message(STATUS "Game mode: ${GAMEMODE} (0=survival, 1=creative), Debug: ${DEBUG_MODE}")
+project(CrossCraftWebPP LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/level)
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/phys)
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/render)
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/util)
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/lib/stb)
-
-file(GLOB_RECURSE SOURCES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "src/*.cpp")
-file(GLOB_RECURSE HEADERS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}"
-    "src/*.hpp"
-    "src/*.h"
-    "include/*.h"
-    "include/*.hpp"
-)
-
-source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/src" PREFIX "Sources" FILES ${SOURCES})
-source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" PREFIX "Headers" FILES ${HEADERS})
-
-message(STATUS "Source files: ${SOURCES}")
-
-add_library(stb_vorbis STATIC "${CMAKE_CURRENT_SOURCE_DIR}/lib/stb/stb_impl.c")
-target_include_directories(stb_vorbis PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/lib/stb")
-
-add_executable(CrossCraftWebPP ${SOURCES} ${HEADERS})
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 if(EMSCRIPTEN)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/build.cfg")
+        file(READ "${CMAKE_CURRENT_SOURCE_DIR}/build.cfg" BUILD_CFG_CONTENT)
+        string(REGEX MATCH "gamemode=([0-9]+)" _ ${BUILD_CFG_CONTENT})
+        set(GAMEMODE ${CMAKE_MATCH_1})
+        string(REGEX MATCH "debug=([0-9]+)" _ ${BUILD_CFG_CONTENT})
+        set(DEBUG_MODE ${CMAKE_MATCH_1})
+    else()
+        set(GAMEMODE 1)
+        set(DEBUG_MODE 0)
+    endif()
+    message(STATUS "Game mode: ${GAMEMODE} (0=survival, 1=creative), Debug: ${DEBUG_MODE}")
+
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/level)
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/phys)
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/render)
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/util)
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}/lib/stb)
+
+    file(GLOB_RECURSE SOURCES RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" "src/*.cpp")
+    file(GLOB_RECURSE HEADERS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}"
+        "src/*.hpp"
+        "src/*.h"
+        "include/*.h"
+        "include/*.hpp"
+    )
+
+    source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/src" PREFIX "Sources" FILES ${SOURCES})
+    source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" PREFIX "Headers" FILES ${HEADERS})
+
+    message(STATUS "Source files: ${SOURCES}")
+
+    add_library(stb_vorbis STATIC "${CMAKE_CURRENT_SOURCE_DIR}/lib/stb/stb_impl.c")
+    target_include_directories(stb_vorbis PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/lib/stb")
+
+    add_executable(CrossCraftWebPP ${SOURCES} ${HEADERS})
+
     add_compile_options(-sUSE_ZLIB=1)
     target_link_libraries(CrossCraftWebPP PRIVATE
         glfw
@@ -76,14 +76,13 @@ if(EMSCRIPTEN)
     else()
         set(OPTIM_FLAGS "-O3 -flto -msimd128")
     endif()
-    
 
     set_target_properties(CrossCraftWebPP PROPERTIES
         COMPILE_FLAGS "-sUSE_ZLIB=1 ${OPTIM_FLAGS}"
         LINK_FLAGS "\
             -s WASM=1 \
             -s USE_GLFW=3 \
-            -s MIN_WEBGL_VERSION=2 \ 
+            -s MIN_WEBGL_VERSION=2 \
             -s FULL_ES3 \
             -s ALLOW_MEMORY_GROWTH=1 \
             -s MAXIMUM_MEMORY=4GB \
@@ -171,9 +170,19 @@ else()
         "server/src/*.c"
         "src/level/tile/*.cpp"
         "src/level/levelgen/*.cpp"
+        "src/Timer.cpp"
+        "src/level/Level.cpp"
+        "src/phys/*.cpp"
+        "src/sound/SoundType.cpp"
+        "src/Entity.cpp"
+        "src/level/EntityMesh.cpp"
+        "src/level/EntityMeshSlot.cpp"
+        "src/item/TNT.cpp"
+        "src/item/Item.cpp"
     )
 
     add_executable(ReCraftServer ${SERVER_SOURCES})
+    target_compile_definitions(ReCraftServer PRIVATE CC_SERVER)
 
     target_include_directories(ReCraftServer PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/server/src

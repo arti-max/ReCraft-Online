@@ -1,4 +1,5 @@
 #include "level/tile/BushTile.hpp"
+#include "util/Logger.hpp"
 
 Bush::Bush(int id, int textureId) : Tile(id) {
     this->textureId = textureId;
@@ -11,7 +12,7 @@ void Bush::tick(Level* level, int x, int y, int z, Random* random) {
     if (!level->isLit(x, y, z) || (tileIdBelow != Tile::grass->id && tileIdBelow != Tile::dirt->id)) {
         level->setTile(x, y, z, 0);
     } else {
-        if (random->nextInt(5) == 0 || level->growTrees) {
+        if (random->nextInt(5) == 0 && level->growTrees) {
             level->setTileNoUpdate(x, y, z, 0);
             if (!level->maybeGrowTree(x, y, z)) {
                 level->setTileNoUpdate(x, y, z, this->id);
@@ -19,6 +20,20 @@ void Bush::tick(Level* level, int x, int y, int z, Random* random) {
         }
     }
 }
+
+AABB* Bush::getAABB(int x, int y, int z) const {
+    return nullptr;
+}
+
+bool Bush::blocksLight() {
+    return false;
+}
+
+bool Bush::isSolid() {
+    return false;
+}
+
+#ifndef CC_SERVER
 
 bool Bush::render(Tessellator& t, Level* level, int x, int y, int z) {
     float color = level->getBrightness(x, y, z);
@@ -69,21 +84,11 @@ bool Bush::render(Tessellator& t, float x, float y, float z) {
     return true;
 }
 
-AABB* Bush::getAABB(int x, int y, int z) const {
-    return nullptr;
-}
-
-bool Bush::blocksLight() {
-    return false;
-}
-
-bool Bush::isSolid() {
-    return false;
-}
-
 void Bush::renderPreview(Tessellator& t) {
     t.normal(0.0f, 1.0f, 0.0f);
     t.begin();
     this->render(t, 0.0f, 0.4f, -0.3f);
     t.end();
 }
+
+#endif

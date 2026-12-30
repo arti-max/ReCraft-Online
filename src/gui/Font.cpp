@@ -38,7 +38,7 @@ Font::Font(const std::string& name, Textures* textures) {
         int w = EM_ASM_INT({ return Module.fontImageWidth; });
         int h = EM_ASM_INT({ return Module.fontImageHeight; });
         
-        for (int i = 0; i < 256; ++i) {
+        for (int i = 0; i < 512; ++i) {
             int col = i % 16;
             int row = i / 16;
             int charPixelWidth = 7;
@@ -143,15 +143,15 @@ void Font::internalDraw(const std::string& str, float x, float y, int color, boo
             }
         }
         
-        unsigned char charCode = static_cast<unsigned char>(str[i]);
-        
+        unsigned int charCode = nextGlyph(str, i);
+
         int ix = (charCode % 16) * 8;
         int iy = (charCode / 16) * 8;
         
         float u0 = ix / 128.0f;
-        float v0 = iy / 128.0f;
+        float v0 = iy / 256.0f;
         float u1 = (ix + 7.99f) / 128.0f;
-        float v1 = (iy + 7.99f) / 128.0f;
+        float v1 = (iy + 7.99f) / 256.0f;
         
         t.vertexUV(currentX, y + 8, 0, u0, v1);
         t.vertexUV(currentX + 8, y + 8, 0, u1, v1);
@@ -173,7 +173,7 @@ int Font::width(const std::string& str) {
         if (str[i] == '&' && i + 1 < str.length()) {
             i++;
         } else {
-            unsigned char charCode = static_cast<unsigned char>(str[i]);
+            unsigned int charCode = nextGlyph(str, i);
             len += charWidths[charCode];
             
             if (i < str.length() - 1) {
@@ -182,4 +182,27 @@ int Font::width(const std::string& str) {
         }
     }
     return len;
+}
+
+unsigned int Font::nextGlyph(const std::string& str, size_t& i) {
+    unsigned char c = static_cast<unsigned char>(str[i]);
+    if (c < 0x80) return c; // std
+
+    if (i + 1 < str.length()) {
+        unsigned char c2 = static_cast<unsigned char>(str[i+1]);
+        uint16_t cp = ((c & 0x1F) << 6) | (c2 & 0x3F);
+        i++;
+        if (cp == 0x0401) return 255+6; // Ё
+        if (cp == 0x0451) return 255+33+6; // ё
+        if (cp >= 0x0410 && cp <= 0x042F) { // А-Я
+            int off = (cp - 0x0410) + ((cp >= 0x0416) ? 1 : 0);
+            return 255+off;
+        }
+        if (cp >= 0x0430 && cp <= 0x044F) { // а-я
+            int off = (cp - 0x0430) + ((cp >= 0x0436) ? 1 : 0);
+            return 255+33+off;
+        }
+        return '?';
+    }
+    return '?';
 }

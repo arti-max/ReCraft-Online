@@ -4,6 +4,12 @@
     "cmake.configureArgs": [
         "-DCMAKE_TOOLCHAIN_FILE=/usr/lib/emscripten/cmake/Modules/Platform/Emscripten.cmake"
     ],
+    "cmake.automaticallyConfigureOnOpen": false,
+    "cmake.options.statusBarVisibility": "hidden",
+    "cmake.pinnedCommands": [],
+    "cmake.autoSelectActiveFolder": false,
+    "cmake.useVsDeveloperEnvironment": "never",
+    "cmake.onFileCreate": "none",
     "files.associations": {
         "*.embeddedhtml": "html",
         "*.hpp": "cpp",

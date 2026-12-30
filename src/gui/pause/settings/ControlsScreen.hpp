@@ -13,6 +13,6 @@ protected:
 public:
     ControlsScreen(Screen* parent, Settings* settings);
     void render(int xMouse, int yMouse) override;
-    void keyPressed(char eventCharacter, int eventKey) override;
+    void keyPressed(unsigned int eventCharacter, int eventKey) override;
     void init() override;
 };

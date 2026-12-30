@@ -57,9 +57,14 @@
 #include "particle/WaterDropPatricle.hpp"
 #include "net/NetworkData.hpp"
 
+enum class LoopMode {
+    RAF,
+    SLEEP
+};
+
 class CrossCraft : public LevelLoaderListener {
 public:
-    const std::string VERSION_STRING = "0.18  SURVIVAL TEST";
+    const std::string VERSION_STRING = "0.18";
     std::string fpsString = "";
 private:
     int lastFpsTime = 0;
@@ -112,7 +117,6 @@ private:
     void tick();
     void render(float partialTicks);
     void raycast();
-    void destroy();
     void handleMouseClick(int mode);
     bool isFree(const AABB &aabb);
     void fill(int x0, int y0, int x1, int y1, int col);
@@ -164,6 +168,7 @@ public:
 
     CrossCraft(const char* parent, int width, int height, bool fullscreen);
     ~CrossCraft();
+    void destroy();
 
     bool appletMode = false;
     bool canRender = true;
@@ -186,6 +191,9 @@ public:
     Vec3D getPlayerVectorO(float partialTicks);
 
     void mainLoop();
+
+    void runSleepLoop();
+    void runRafLoop();
 
     void run();
     void stop();

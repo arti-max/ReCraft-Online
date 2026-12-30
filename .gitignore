@@ -1,4 +1,5 @@
 build/
+build-server/
 backups/
 old/
 test_spam.py

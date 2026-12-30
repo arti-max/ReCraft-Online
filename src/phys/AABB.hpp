@@ -30,7 +30,10 @@ public:
     HitResult* clip(Vec3D& start, Vec3D& end);
 
     void move(float xa, float ya, float za);
-    void render() const;
 
     float getSize() const;
+
+#ifndef CC_SERVER
+    void render() const;
+#endif
 };

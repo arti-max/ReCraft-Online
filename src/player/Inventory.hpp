@@ -1,18 +1,18 @@
 #pragma once
 #include <vector>
 #include <map>
-class Player;
+class Entity;
 class Tile;
 
 class Inventory {
 private:
-    Player* player;
+    Entity* entity;
 
 public:
     static const int POP_TIME_DURATION = 5;
     static const int DEFAULT_ARROWS = 20;
 
-    Inventory(Player* player);
+    Inventory(Entity* entity);
     int selectedSlot = 0;
     int arrows = DEFAULT_ARROWS;
     std::vector<int> slots; 

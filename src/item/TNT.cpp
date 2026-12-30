@@ -1,10 +1,13 @@
 #include "item/TNT.hpp"
-#include "CrossCraft.hpp"
 #include "level/tile/Tile.hpp"
-#include "item/Item.hpp"
+
+
+#ifndef CC_SERVER
+#include "CrossCraft.hpp"
 #include "particle/SmokeParticle.hpp"
 #include "particle/TileParticle.hpp"
 #include <GL/gl.h>
+#endif
 
 TNT::TNT(Level* level, float x, float y, float z) : Entity(level) {
     this->setSize(1.15f, 1.15f);
@@ -14,7 +17,9 @@ TNT::TNT(Level* level, float x, float y, float z) : Entity(level) {
     this->xd = (float)(Random::random() * 0.20000000298023224 - 0.10000000149011612) * 0.1;
     this->zd = (float)(Random::random() * 0.20000000298023224 - 0.10000000149011612) * 0.1;
 
+#ifndef CC_SERVER
     this->model = new TNTModel(8);
+#endif
 }
 
 void TNT::tick() {
@@ -31,13 +36,16 @@ void TNT::tick() {
         this->zd *= 0.7f;
     }
     this->ticks++;
+#ifndef CC_SERVER
     if (this->ticks < 40) {
         SmokeParticle* smoke = new SmokeParticle(this->level, this->x, this->y + 0.6f, this->z);
         CrossCraft::instance->particleEngine->add(smoke);
     }
+#endif
     if (this->ticks >= 40) {
         float radius = 4.0f;
         this->level->explode(this, this->x, this->y, this->z, radius);
+    #ifndef CC_SERVER
         for (int i = 0; i < 500; ++i) {
             float offsetX = (float)this->level->random->nextGaussian() * radius / 4.0f;
             float offsetY = (float)this->level->random->nextGaussian() * radius / 4.0f;
@@ -48,12 +56,25 @@ void TNT::tick() {
             float motionX = offsetX / distance / distance;
             float motionY = offsetY / distance / distance;
             float motionZ = offsetZ / distance / distance;
-
             this->level->cc->particleEngine->add(new TileParticle(this->level, this->x + offsetX, this->y + offsetY, this->z + offsetZ, motionX, motionY, motionZ, (Tile*)Tile::tnt));
         }
+    #endif
         this->remove();
     }
 }
+
+void TNT::hurt(Entity* e, int dmg) {
+    if (e->getEntityType() == EntityType::Player && dmg >= 4) {
+        // this->remove();
+        // this->level->addEntity(new Item(this->level, this->x, this->y, this->z, Tile::tnt->id));
+    }
+}
+
+bool TNT::isPickable() {
+    return true;
+}
+
+#ifndef CC_SERVER
 
 void TNT::render(float partialTicks, Textures* textures) {
     Entity::render(partialTicks, textures);
@@ -98,13 +119,4 @@ void TNT::render(float partialTicks, Textures* textures) {
     glPopMatrix();
 }
 
-void TNT::hurt(Entity* e, int dmg) {
-    if (e->getEntityType() == EntityType::Player && dmg >= 4) {
-        // this->remove();
-        // this->level->addEntity(new Item(this->level, this->x, this->y, this->z, Tile::tnt->id));
-    }
-}
-
-bool TNT::isPickable() {
-    return true;
-}
+#endif

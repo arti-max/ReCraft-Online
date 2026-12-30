@@ -8,7 +8,7 @@ private:
     static void tryFall(Level* level, int x, int y, int z);
 public:
     FallingTile(int id, int textureId);
-    ~FallingTile();
+    ~FallingTile() = default;
     void onBlockAdded(Level* level, int x, int y, int z) override;
     void neighborChanged(Level* level, int x, int y, int z, int type) override;
 };

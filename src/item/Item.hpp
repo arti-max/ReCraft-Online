@@ -1,9 +1,13 @@
 #pragma once
 #include "Entity.hpp"
+#include <vector>
+
+#ifndef CC_SERVER
+#include "item/ItemModel.hpp"
 #include "render/Textures.hpp"
 #include "render/Tessellator.hpp"
-#include "item/ItemModel.hpp"
-#include <vector>
+#endif
+
 
 class Item : public Entity {
 private:
@@ -16,14 +20,19 @@ private:
     float yd = 0.0f;
     float zd = 0.0f;
 public:
-    static std::vector<ItemModel*> models; 
     Item(Level* level, float x, float y, float z, int resourceId);
     virtual ~Item() = default;
 
     void tick() override;
+    int getResourceId();
+#ifndef CC_SERVER
+    static std::vector<ItemModel*> models; 
+
+    static void initModels(); 
+    void playerTouch(Player* p) override;
+
     void render(float partialTicks, Textures* textures) override;
     void renderFace(Tessellator& t, int x, int y, int z, int face);
-    void playerTouch(Player* p) override;
-    int getResourceId();
-    static void initModels(); 
+
+#endif
 };

@@ -249,6 +249,7 @@ void Entity::move(float xa, float ya, float za) {
         float zz = this->x - xxo;
         xa = this->z - zzo;
         this->walkDist = (float)((float)this->walkDist+std::sqrt((float)(zz*zz+xa*xa))*0.6f);
+#ifndef CC_SERVER
         if (this->makeStepSound) {
             int tileid = this->level->getTile((int)this->x, (int)(this->y - 0.2f - this->heightOffset), (int)this->z);
             const SoundType* st = Tile::tiles[tileid]->st;
@@ -260,6 +261,7 @@ void Entity::move(float xa, float ya, float za) {
                 }
             }
         }
+#endif
     }
 }
 
@@ -304,11 +306,7 @@ bool Entity::isLit() {
     return level->isLit(xTile, yTile, zTile);
 }
 
-void Entity::render(float partialTicks, Textures* textures) {
-    if (this->debug || Data::showHitboxes) {
-        this->bb.render();
-    }
-}
+
 
 float Entity::randomFloat() {
     std::uniform_real_distribution<float> dist(0.0f, 1.0f);
@@ -320,14 +318,6 @@ float Entity::getBrightness(float partialTicks) {
     int yTile = static_cast<int>(y + heightOffset / 2.0f);
     int zTile = static_cast<int>(z);
     return level->getBrightness(xTile, yTile, zTile);
-}
-
-void Entity::playSound(const std::string& name, float volume, float pitch) {
-    if (this->isPlayer()) {
-        this->level->playSound(name, volume, pitch);
-    } else {
-        this->level->playSound(name, this, volume, pitch);
-    }
 }
 
 bool Entity::isPlayer() {
@@ -413,10 +403,6 @@ void Entity::causeFallDamage(float fall) {
     // nothing
 }
 
-void Entity::playerTouch(Player* player) {
-    // nothing
-}
-
 void Entity::hurt(Entity* e, int dmg) {
     // nothing
 }
@@ -424,6 +410,15 @@ void Entity::hurt(Entity* e, int dmg) {
 void Entity::awardKillScore(Entity* e, int score) {
     
 }
+
+
+void Entity::setNetwork(bool net) {
+    this->network = net;
+}
+
+// Only client logic (Render):
+
+#ifndef CC_SERVER
 
 bool Entity::shouldRender(Vec3D vec) {
     float dx = this->x - vec.x;
@@ -438,6 +433,22 @@ bool Entity::shouldRenderAtSqrDistance(float dist) {
     return dist < maxDist*maxDist;
 }
 
-void Entity::setNetwork(bool net) {
-    this->network = net;
+void Entity::playSound(const std::string& name, float volume, float pitch) {
+    if (this->isPlayer()) {
+        this->level->playSound(name, volume, pitch);
+    } else {
+        this->level->playSound(name, this, volume, pitch);
+    }
 }
+
+void Entity::render(float partialTicks, Textures* textures) {
+    if (this->debug || Data::showHitboxes) {
+        this->bb.render();
+    }
+}
+
+void Entity::playerTouch(Player* player) {
+    // nothing
+}
+
+#endif

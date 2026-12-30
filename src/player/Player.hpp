@@ -5,6 +5,8 @@
 #include "Settings.hpp"
 #include "EntityType.hpp"
 
+#ifndef CC_SERVER
+
 class Textures;
 class CrossCraft;
 
@@ -46,11 +48,15 @@ public:
     void releaseAllKeys();
     void resetPos() override;
     void bindTexture(CrossCraft* cc);
-    void render(float partialTicks, Textures* textures) override;
-    HumanModel* getModel();
+
     void awardKillScore(Entity* e, int score) override;
     int getScore();
     bool isShootable() override;
 
     EntityType getEntityType() const override { return EntityType::Player; }
+
+    void render(float partialTicks, Textures* textures) override;
+    HumanModel* getModel();
 };
+
+#endif

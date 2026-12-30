@@ -1,14 +1,17 @@
 #pragma once
 #include <array>
-#include "render/Tessellator.hpp"
 #include "level/Level.hpp"
 #include "util/Random.hpp"
 #include "phys/AABB.hpp"
-#include "player/Player.hpp"
-#include "particle/ParticleEngine.hpp"
 #include "sound/SoundType.hpp"
 #include "level/liquid/LiquidType.hpp"
 #include "HitResult.hpp"
+
+#ifndef CC_SERVER
+#include "particle/ParticleEngine.hpp"
+#include "render/Tessellator.hpp"
+#include "player/Player.hpp"
+#endif
 
 class Tile {
 
@@ -19,7 +22,7 @@ protected:
 public:
     Tile(int id);
     Tile (int id, int textureId);
-    ~Tile();
+    ~Tile() = default;
     static std::array<Tile*, 256> tiles;
     static const Tile* empty;
     static const Tile* rock;
@@ -85,12 +88,7 @@ public:
     virtual Tile* setData(const SoundType& st, float particleGravity, float hardness);
     virtual Tile* setDrop(int id);
     virtual int getTexture(int face);
-    virtual bool render(Tessellator& t, Level* level, int x, int y, int z);
-    virtual void renderFace(Tessellator& t, int x, int y, int z, int face);
-    virtual void renderFace(Tessellator& t, int x, int y, int z, int face, int textureId);
-    virtual void renderBackFace(Tessellator& t, int x, int y, int z, int face);
-    virtual void renderFaceNoTexture(Player* player, Tessellator& t, int x, int y, int z, int face);
-    virtual void onDestroy(Level* level, int x, int y, int z, ParticleEngine* engine, bool drop);
+
     virtual void onDestroy(Level* level, int x, int y, int z);
     virtual void tick(Level* level, int x, int y, int z, Random* random);
     virtual bool mayPick();
@@ -107,10 +105,19 @@ public:
     virtual int getDropCount();
     virtual int getHardness();
     virtual void spawnDrop(Level* level, int x, int y, int z, float chance);
+    virtual HitResult* clip(int x, int y, int z, Vec3D& start, Vec3D& end);
+    virtual void setShape(float x0, float y0, float z0, float x1, float y1, float z1);
+
+#ifndef CC_SERVER
+    virtual void onDestroy(Level* level, int x, int y, int z, ParticleEngine* engine, bool drop);
+    virtual bool render(Tessellator& t, Level* level, int x, int y, int z);
+    virtual void renderFace(Tessellator& t, int x, int y, int z, int face);
+    virtual void renderFace(Tessellator& t, int x, int y, int z, int face, int textureId);
+    virtual void renderBackFace(Tessellator& t, int x, int y, int z, int face);
+    virtual void renderFaceNoTexture(Player* player, Tessellator& t, int x, int y, int z, int face);
     virtual void spawnDestroyParticles(Level* level, int x, int y, int z, ParticleEngine* engine);
     virtual void spawnHitParticles(Level* level, int x, int y, int z, int face, ParticleEngine* engine);
-    virtual HitResult* clip(int x, int y, int z, Vec3D& start, Vec3D& end);
     virtual void renderPreview(Tessellator& t);
-    virtual void setShape(float x0, float y0, float z0, float x1, float y1, float z1);
     virtual short getRenderPass();
+#endif
 };

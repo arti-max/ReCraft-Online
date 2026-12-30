@@ -7,6 +7,7 @@
 #include "render/Textures.hpp"
 #include "CrossCraft.hpp"
 #include "model/ModelManager.hpp"
+#ifndef CC_SERVER
 
 Player::Player(Level* level, Settings* settings) : Mob(level) {
     if (level != nullptr) {
@@ -152,6 +153,8 @@ bool Player::isPlayer() {
 bool Player::isShootable() {
     return true;
 }
+
+#endif
 
 // void Player::tick() {
 //     this->xo = x;

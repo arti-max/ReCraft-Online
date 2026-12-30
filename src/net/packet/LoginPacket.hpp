@@ -1,12 +1,13 @@
 #pragma once
 #include <string>
 #include "net/packet/Packet.hpp"
+#include "net/Protocol.hpp"
 
 class LoginPacket : public Packet {
 public:
     std::string username;
     std::string sessionId;
-    uint8_t protocolVersion = 4;
+    uint8_t protocolVersion = CCProtocol::VERSION;
 
     LoginPacket() : Packet(PacketType::LOGIN) {}
     
@@ -14,7 +15,7 @@ public:
         : Packet(PacketType::LOGIN), username(username), sessionId(sessionId) {}
 
     void serialize() override {
-        writeByte(protocolVersion);
+        writeByte(CCProtocol::VERSION);
         writeString(username);
         writeString(sessionId);
     }

@@ -72,7 +72,7 @@ bool Keyboard::getEventKeyState() {
     return currentEvent.state;
 }
 
-char Keyboard::getEventCharacter() {
+unsigned int Keyboard::getEventCharacter() {
     return currentEvent.character;
 }
 
@@ -148,11 +148,11 @@ void Keyboard::keyCallback(GLFWwindow* window, int key, int scancode, int action
 }
 
 void Keyboard::charCallback(GLFWwindow* window, unsigned int codepoint) {
-    if (codepoint <= 127) {
+    if (codepoint >= 0x20 && codepoint != 0x7F) {
         KeyEvent event;
         event.key = 0;
         event.state = true;
-        event.character = static_cast<char>(codepoint);
+        event.character = codepoint;
         events.push(event);
     }
 }

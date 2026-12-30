@@ -1,12 +1,17 @@
 #include "level/Level.hpp"
-#include "level/fx/Smolder.hpp"
+#include "Logger.hpp"
 #include "level/tile/Tile.hpp"
 #include "level/liquid/LiquidType.hpp"
 #include "util/Utils.hpp"
 #include "Entity.hpp"
-#include "CrossCraft.hpp"
 #include <iostream>
 #include <algorithm>
+#include <fstream>
+
+#ifndef CC_SERVER
+#include "CrossCraft.hpp"
+#include "level/fx/Smolder.hpp"
+#endif
 
 Level::Level() :  random() {
     
@@ -17,11 +22,14 @@ Level::Level() :  random() {
 }
 
 void Level::initTransient() {
+    this->initMasks();
     this->lightDepths.assign(this->width * this->height, 0);
     this->calcLightDepths(0, 0, this->width, this->height);
     this->tickNextTickList.clear();
 
+#ifndef CC_SERVER
     this->player = nullptr;
+#endif
 
     if (this->xSpawn == 0 && this->ySpawn == 0 && this->zSpawn == 0) { 
         findSpawn(); 
@@ -236,40 +244,42 @@ void Level::tick() {
     }
     pendingAdd.clear();
 
-    if (!isRemote) {
-        if (tickCount % 5 == 0) {
-            int count = tickNextTickList.size();
-            if (count > 1000) count = 1000;
+#ifndef CC_SERVER
+    if (isRemote) return;
+#endif
 
-            for (int i = 0; i < count; ++i) {
-                TickEntry entry = tickNextTickList.front();
-                tickNextTickList.pop_front();
+    if (tickCount % 5 == 0) {
+        int count = tickNextTickList.size();
+        if (count > 1000) count = 1000;
 
-                if (getTile(entry.x, entry.y, entry.z) == entry.tileId) {
-                    Tile::tiles[entry.tileId]->tick(this, entry.x, entry.y, entry.z, random);
-                }
+        for (int i = 0; i < count; ++i) {
+            TickEntry entry = tickNextTickList.front();
+            tickNextTickList.pop_front();
+
+            if (getTile(entry.x, entry.y, entry.z) == entry.tileId) {
+                Tile::tiles[entry.tileId]->tick(this, entry.x, entry.y, entry.z, random);
             }
         }
+    }
 
+    if (!this->enableRandomTicks) return;
+    unprocessed += width * height * depth;
+    int ticks = unprocessed / TILE_UPDATE_INTERVAL;
+    unprocessed -= ticks * TILE_UPDATE_INTERVAL;
     
-        unprocessed += width * height * depth;
-        int ticks = unprocessed / TILE_UPDATE_INTERVAL;
-        unprocessed -= ticks * TILE_UPDATE_INTERVAL;
-        
-        for (int i = 0; i < ticks; ++i) {
-            this->randId = this->randId * 3 + 1013904223;
-            int r = this->randId >> 2;
+    for (int i = 0; i < ticks; ++i) {
+        this->randId = this->randId * 3 + 1013904223;
+        int r = this->randId >> 2;
 
-            int x = r & m_widthMask;
-            int z = (r >> m_widthBits) & m_heightMask;
-            int y = (r >> (m_widthBits + m_heightBits)) & m_depthMask;
-            
-            int id = getTile(x, y, z);
-            if (id != 0) {
-                Tile* tile = Tile::tiles[id];
-                if (tile) {
-                    tile->tick(this, x, y, z, random);
-                }
+        int x = r & m_widthMask;
+        int z = (r >> m_widthBits) & m_heightMask;
+        int y = (r >> (m_widthBits + m_heightBits)) & m_depthMask;
+        
+        int id = getTile(x, y, z);
+        if (id != 0) {
+            Tile* tile = Tile::tiles[id];
+            if (tile) {
+                tile->tick(this, x, y, z, random);
             }
         }
     }
@@ -376,33 +386,39 @@ bool Level::setTileNoUpdate(int x, int y, int z, int type) {
             return false;
         }
         blocks[index] = static_cast<uint8_t>(type);
+    #ifdef CC_SERVER
+        for (LevelListener* listener : levelListeners) {
+            listener->tileChanged(x, y, z);
+        }
+    #endif
         return true;
     }
     return false;
 }
 
 void Level::swap(int x1, int y1, int z1, int x2, int y2, int z2) {
-    if (!this->isRemote) {
-        int tile1 = getTile(x1, y1, z1);
-        int tile2 = getTile(x2, y2, z2);
+#ifndef CC_SERVER
+    if (this->isRemote) return;
+#endif
+    int tile1 = getTile(x1, y1, z1);
+    int tile2 = getTile(x2, y2, z2);
 
-        setTileNoUpdate(x1, y1, z1, tile2);
-        setTileNoUpdate(x2, y2, z2, tile1);
+    setTileNoUpdate(x1, y1, z1, tile2);
+    setTileNoUpdate(x2, y2, z2, tile1);
 
-        neighborChanged(x1 - 1, y1, z1, tile2);
-        neighborChanged(x1 + 1, y1, z1, tile2);
-        neighborChanged(x1, y1 - 1, z1, tile2);
-        neighborChanged(x1, y1 + 1, z1, tile2);
-        neighborChanged(x1, y1, z1 - 1, tile2);
-        neighborChanged(x1, y1, z1 + 1, tile2);
+    neighborChanged(x1 - 1, y1, z1, tile2);
+    neighborChanged(x1 + 1, y1, z1, tile2);
+    neighborChanged(x1, y1 - 1, z1, tile2);
+    neighborChanged(x1, y1 + 1, z1, tile2);
+    neighborChanged(x1, y1, z1 - 1, tile2);
+    neighborChanged(x1, y1, z1 + 1, tile2);
 
-        neighborChanged(x2 - 1, y2, z2, tile1);
-        neighborChanged(x2 + 1, y2, z2, tile1);
-        neighborChanged(x2, y2 - 1, z2, tile1);
-        neighborChanged(x2, y2 + 1, z2, tile1);
-        neighborChanged(x2, y2, z2 - 1, tile1);
-        neighborChanged(x2, y2, z2 + 1, tile1);
-    }
+    neighborChanged(x2 - 1, y2, z2, tile1);
+    neighborChanged(x2 + 1, y2, z2, tile1);
+    neighborChanged(x2, y2 - 1, z2, tile1);
+    neighborChanged(x2, y2 + 1, z2, tile1);
+    neighborChanged(x2, y2, z2 - 1, tile1);
+    neighborChanged(x2, y2, z2 + 1, tile1);
 }
 
 void Level::getCubes(const AABB& boundingBox, std::vector<AABB> *aabbs) {
@@ -588,27 +604,6 @@ bool Level::isBanned(int x, int y, int z) {
     return false;
 }
 
-void Level::playSound(const std::string& name, Entity* entity, float volume, float pitch) {
-    CrossCraft* cc = this->cc;
-    if (this->cc != nullptr && cc->sound != nullptr && (entity->distanceToSqr(cc->player) < 1024.0f)) {
-        cc->sound->playAt(name, entity->x, entity->y, entity->z, pitch, volume);
-    }
-}
-
-void Level::playSound(const std::string& name, float x, float y, float z, float volume, float pitch) {
-    CrossCraft* cc = this->cc;
-    if (this->cc != nullptr && cc->sound != nullptr) {
-        cc->sound->playAt(name, x, y, z, pitch, volume);
-    }
-}
-
-void Level::playSound(const std::string& name, float volume, float pitch) {
-    CrossCraft* cc = this->cc;
-    if (this->cc != nullptr && cc->sound != nullptr) {
-        cc->sound->playCentered(name, pitch, volume);
-    }
-}
-
 void Level::addEntity(Entity* e) {
     pendingAdd.push_back(e);
     e->setLevel(this);
@@ -620,10 +615,6 @@ void Level::removeEntity(Entity* e) {
 
 std::vector<Entity*> Level::findEntities(Entity* ignore, const AABB& bbox) {
     return this->emesh->getEntities(ignore, bbox);
-}
-
-Entity* Level::getPlayer() {
-    return this->player;
 }
 
 HitResult* Level::clip(Vec3D& start, Vec3D& end) {
@@ -803,12 +794,16 @@ void Level::explode(Entity* e, float x, float y, float z, float radius) {
                             Tile* tile = Tile::tiles[tileid];
                             // *20.0f - т.к. в Tile.cpp hardness умножается на 20, чтобы нормально блоки ломались
                             if (tile->getLiquidType() == LiquidType::NOT_LIQUID && tile->hardness < (1.0f*20.0f)) { 
+                            #ifndef CC_SERVER
                                 this->addEntity((Entity*)(new Smolder(this, bx, by, bz)));
+                            #endif
                                 Tile::tiles[tileid]->onDestroy(this, bx, by, bz);
                                 this->setTile(bx, by, bz, 0);
                             }
                         } else {
+                        #ifndef CC_SERVER
                             this->addEntity((Entity*)(new Smolder(this, bx, by, bz)));
+                        #endif
                         }
                     }
                 }
@@ -831,3 +826,101 @@ void Level::explode(Entity* e, float x, float y, float z, float radius) {
         }
     }
 }
+
+#ifdef CC_SERVER
+
+bool Level::save(const char* filename) {
+    std::ofstream file(filename, std::ios::binary);
+    if (!file.is_open()) {
+        std::cerr << "Failed to open " << filename << " for writing." << std::endl;
+        return false;
+    }
+
+    uint32_t magic = 0xDEADBEEF;
+    uint32_t version = 1;
+    file.write(reinterpret_cast<const char*>(&magic), sizeof(magic));
+    file.write(reinterpret_cast<const char*>(&version), sizeof(version));
+
+    file.write(reinterpret_cast<const char*>(&this->width), sizeof(this->width));
+    file.write(reinterpret_cast<const char*>(&this->height), sizeof(this->height));
+    file.write(reinterpret_cast<const char*>(&this->depth), sizeof(this->depth));
+
+    file.write(reinterpret_cast<const char*>(&this->xSpawn), sizeof(this->xSpawn));
+    file.write(reinterpret_cast<const char*>(&this->ySpawn), sizeof(this->ySpawn));
+    file.write(reinterpret_cast<const char*>(&this->zSpawn), sizeof(this->zSpawn));
+    file.write(reinterpret_cast<const char*>(&this->rotSpawn), sizeof(this->rotSpawn));
+
+    file.write(reinterpret_cast<const char*>(this->blocks.data()), this->blocks.size());
+
+    file.close();
+    return true;
+}
+
+bool Level::load(const char* filename) {
+    std::ifstream file(filename, std::ios::binary);
+    if (!file.is_open()) {
+        std::cerr << "File " << filename << " not found for reading." << std::endl;
+        return false;
+    }
+
+    uint32_t magic, version;
+    file.read(reinterpret_cast<char*>(&magic), sizeof(magic));
+    file.read(reinterpret_cast<char*>(&version), sizeof(version));
+
+    if (magic != 0xDEADBEEF || version != 1) {
+        std::cerr << "Invalid level file format or version." << std::endl;
+        file.close();
+        return false;
+    }
+
+    file.read(reinterpret_cast<char*>(&this->width), sizeof(this->width));
+    file.read(reinterpret_cast<char*>(&this->height), sizeof(this->height));
+    file.read(reinterpret_cast<char*>(&this->depth), sizeof(this->depth));
+    
+    file.read(reinterpret_cast<char*>(&this->xSpawn), sizeof(this->xSpawn));
+    file.read(reinterpret_cast<char*>(&this->ySpawn), sizeof(this->ySpawn));
+    file.read(reinterpret_cast<char*>(&this->zSpawn), sizeof(this->zSpawn));
+    file.read(reinterpret_cast<char*>(&this->rotSpawn), sizeof(this->rotSpawn));
+
+    size_t blockSize = this->width * this->height * this->depth;
+    this->blocks.resize(blockSize);
+    file.read(reinterpret_cast<char*>(this->blocks.data()), blockSize);
+    
+    file.close();
+    
+    this->initTransient();
+    
+    return true;
+}
+
+const std::vector<uint8_t>& Level::getBlocks() {
+    return this->blocks;
+}
+
+#else
+
+    Entity* Level::getPlayer() {
+        return this->player;
+    }
+
+    void Level::playSound(const std::string& name, Entity* entity, float volume, float pitch) {
+        CrossCraft* cc = this->cc;
+        if (this->cc != nullptr && cc->sound != nullptr && (entity->distanceToSqr(cc->player) < 1024.0f)) {
+            cc->sound->playAt(name, entity->x, entity->y, entity->z, pitch, volume);
+        }
+    }
+
+    void Level::playSound(const std::string& name, float x, float y, float z, float volume, float pitch) {
+        CrossCraft* cc = this->cc;
+        if (this->cc != nullptr && cc->sound != nullptr) {
+            cc->sound->playAt(name, x, y, z, pitch, volume);
+        }
+    }
+
+    void Level::playSound(const std::string& name, float volume, float pitch) {
+        CrossCraft* cc = this->cc;
+        if (this->cc != nullptr && cc->sound != nullptr) {
+            cc->sound->playCentered(name, pitch, volume);
+        }
+    }
+#endif

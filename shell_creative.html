@@ -19,7 +19,7 @@
     <style>
         /* === ГЛОБАЛЬНЫЙ ФИКС ПРОКРУТКИ === */
         * {
-            box-sizing: border-box; /* Паддинги не увеличивают ширину блоков */
+            box-sizing: border-box;
         }
 
         /* === ОРИГИНАЛЬНЫЙ СТИЛЬ MINECRAFT (2010) === */
@@ -30,21 +30,17 @@
             padding: 0;
             background-color: #222;
             color: #e0d0d0;
-            /* Используем твой rock.png с затемнением */
             background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('rock.png');
             background-repeat: repeat;
-            /* Увеличиваем текстуру */
             background-size: 96px 96px;
             image-rendering: pixelated;
 
             font-weight: normal;
             font-family: sans-serif;
-            height: 100%;
-            overflow-x: hidden; /* Убираем горизонтальный скролл */
             width: 100%;
             height: 100%;
-            overflow: hidden; /* Убирает скроллбар совсем */
-            position: fixed;  /* Жестко фиксирует контент, браузер не сможет скроллить */
+            overflow: hidden;
+            position: fixed;
         }
 
         a:link { color: #aaf; }
@@ -55,32 +51,20 @@
         #content {
             margin-left: auto;
             margin-right: auto;
-            /* Ставим ширину чуть больше канваса, чтобы текст не прилипал к краям на узких экранах */
             max-width: 1024px;
             width: 100%;
             text-align: left;
-            padding: 0 10px; /* Безопасные отступы по краям */
+            padding: 0 10px;
         }
 
         #footer {
             text-align: center;
             font-size: 10px;
-            /* Убираем фиксированную высоту, пусть тянется по тексту */
             padding: 5px;
             width: 100%;
-            /* Если хочешь прибить к низу страницы, но лучше просто в потоке */
             margin-top: 20px;
             color: #888;
         }
-
-        /* Если нужен фиксированный футер (как у тебя было), раскомментируй это:
-        #footer {
-            position: fixed;
-            bottom: 0;
-            right: 0;
-            background: rgba(0,0,0,0.5);
-        }
-        */
 
         /* === ТЕХНИЧЕСКИЕ СТИЛИ ДЛЯ ВЕБ-КЛИЕНТА === */
 
@@ -91,8 +75,8 @@
             position: relative;
             box-shadow: 0 0 20px rgba(0,0,0,0.5);
             display: block;
-            margin: 0 auto; /* Центрируем сам канвас */
-            max-width: 100%; /* Чтобы не вылезал на мобилках */
+            margin: 0 auto;
+            max-width: 100%;
         }
 
         canvas {
@@ -100,6 +84,7 @@
             width: 100%;
             height: 100%;
             outline: none;
+            image-rendering: pixelated;
         }
 
         #loading-screen {
@@ -146,7 +131,6 @@
             width: 100%;
             background-color: #555;
             border-bottom: 3px solid #000;
-            /* Фон панели: градиент + текстура земли (как на главной) */
             background-image:
                 linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%),
                 url('dirt.png');
@@ -155,12 +139,12 @@
             image-rendering: pixelated;
 
             position: relative;
-            z-index: 2000; /* Выше чем игра */
+            z-index: 2000;
             display: flex;
             align-items: center;
             padding: 0 10px;
             box-sizing: border-box;
-            font-family: Arial, sans-serif; /* Шрифт интерфейса, а не игры */
+            font-family: Arial, sans-serif;
         }
 
         #toppanel .logo-container {
@@ -195,6 +179,49 @@
 
         /* Скрываем ресурсы */
         #texture-atlases { display: none; }
+
+        /* === ПОЛНОЭКРАННЫЙ РЕЖИМ (F11) === */
+        @media (display-mode: fullscreen) {
+            #toppanel,
+            #footer,
+            #content > *:not(#app) {
+                display: none !important;
+            }
+
+            #content {
+                max-width: none;
+                width: 100vw;
+                height: 100vh;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0 !important;
+            }
+
+            #app {
+                width: min(92vw, calc(92vh * 16 / 9)) !important;
+                height: min(92vh, calc(92vw * 9 / 16)) !important;
+                margin: 0 auto;
+                flex-shrink: 0;
+                font-size: 14px;
+            }
+        }
+
+        /* === ПОЛНОЭКРАННЫЙ РЕЖИМ (Fullscreen API: requestFullscreen) === */
+        #app:fullscreen {
+            width: 100vw !important;
+            height: 100vh !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #000;
+        }
+
+        #app:fullscreen canvas {
+            width: min(100vw, calc(100vh * 16 / 9));
+            height: min(100vh, calc(100vw * 9 / 16));
+        }
     </style>
 </head>
 <body>
@@ -331,29 +358,24 @@
 
     <script type='text/javascript'>
         function resizeGame() {
-        const wrapper = document.getElementById('content');
-        const windowWidth = window.innerWidth;
+            const wrapper = document.getElementById('content');
+            const windowWidth = window.innerWidth;
 
-        // Если экран меньше 1024px, масштабируем весь контент вниз
-        if (windowWidth < 1044) { // 1024 + margin
-            let scale = windowWidth / 1044;
-            // Используем zoom для старых браузеров или transform origin
-            wrapper.style.transform = `scale(${scale})`;
-            wrapper.style.transformOrigin = `top center`;
-            wrapper.style.marginTop = "0px";
-        } else {
-            wrapper.style.transform = "none";
-            wrapper.style.marginTop = "";
+            if (windowWidth < 1044) {
+                let scale = windowWidth / 1044;
+                wrapper.style.transform = `scale(${scale})`;
+                wrapper.style.transformOrigin = `top center`;
+                wrapper.style.marginTop = "0px";
+            } else {
+                wrapper.style.transform = "none";
+                wrapper.style.marginTop = "";
+            }
         }
-    }
 
         window.addEventListener('resize', resizeGame);
-        // Вызываем сразу
         resizeGame();
 
-
         const DEBUG = false;
-        // Получаем URL параметры
         const urlParams = new URLSearchParams(window.location.search);
         const username = urlParams.get('username');
         const sessionid = urlParams.get('sessionid');
@@ -401,7 +423,6 @@
             console.log(`Game started with username: ${username}, sessionid: ${sessionid}`);
         }
 
-        // Ждем загрузки всех изображений
         let imagesToLoad = ['terrain', 'char', 'dirt', 'rock', 'rock2', 'water', 'default', 'clouds', '/gui/gui.png', '/gui/icons.png'];
         let loadedCount = 0;
 
@@ -410,7 +431,6 @@
             console.log(`Loaded image ${loadedCount}/${imagesToLoad.length}`);
             if (loadedCount === imagesToLoad.length) {
                 console.log('All images loaded, starting game...');
-                // Игра запустится через Module.onRuntimeInitialized
             }
         }
 
@@ -424,8 +444,6 @@
             }
         });
 
-
-        // Настройка Emscripten Module
         var Module = {
             canvas: canvas,
             preRun: [],
@@ -461,12 +479,6 @@
 
                 console.log('WebAssembly runtime initialized');
 
-                // try {
-                //     await Module.ccall('testAsyncify', 'void', [], [], {async: true});
-                // } catch (e) {
-                //     console.error('Asyncify test failed', e);
-                // }
-
                 console.log('Calling setAppletParams with:', username, sessionid);
                 try {
                     console.log(`Setting params: ${targetWidth}x${targetHeight}`);
@@ -497,7 +509,6 @@
         function debugInfo() {
             if (typeof Module !== 'undefined' && Module.ccall) {
                 try {
-                    // Можешь добавить debug функцию в C++
                     console.log('Debug info requested');
                 } catch(e) {
                     console.error('Debug error:', e);

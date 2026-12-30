@@ -1,5 +1,6 @@
 #pragma once
 #include "net/packet/Packet.hpp"
+#include <string>
 
 class LoginResponsePacket : public Packet {
 public:

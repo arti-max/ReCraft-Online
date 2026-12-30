@@ -29,11 +29,15 @@ public:
     void addEntity(Entity* e);
     void removeEntity(Entity* e);
 
-    void render(Vec3D vec, Frustum& frustum, Textures* textures, float partialTicks);
     void tickAll();
 
     int getMobCount();
     void clear();
+
+#ifndef CC_SERVER
+    void render(Vec3D vec, Frustum& frustum, Textures* textures, float partialTicks);
+#endif
+
 };
 
 

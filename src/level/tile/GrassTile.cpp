@@ -1,4 +1,5 @@
 #include "level/tile/GrassTile.hpp"
+#include "util/Logger.hpp"
 
 GrassTile::GrassTile(int id) : Tile(id) {
     this->textureId = 3;

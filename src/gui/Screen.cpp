@@ -1,5 +1,6 @@
 #include "gui/Screen.hpp"
 #include "CrossCraft.hpp"
+#include "GL/gl.h"
 
 const int GRAY_1 = -8355680;
 const int GRAY_2 = -9408400;
@@ -59,20 +60,20 @@ void Screen::init() {
 }
 
 void Screen::fill(int x0, int y0, int x1, int y1, int col) {
-    float a = (col >> 24 & 255) / 255.0f;
-    float r = (col >> 16 & 255) / 255.0f;
-    float g = (col >> 8 & 255) / 255.0f;
+    float a = ((col >> 24) & 255) / 255.0f;
+    float r = ((col >> 16) & 255) / 255.0f;
+    float g = ((col >> 8) & 255) / 255.0f;
     float b = (col & 255) / 255.0f;
-    Tessellator& t = Tessellator::getInstance();
+    glDisable(GL_TEXTURE_2D);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glBegin(GL_QUADS);
     glColor4f(r, g, b, a);
-    t.begin();
-    t.vertex((float)x0, (float)y1, 0.0f);
-    t.vertex((float)x1, (float)y1, 0.0f);
-    t.vertex((float)x1, (float)y0, 0.0f);
-    t.vertex((float)x0, (float)y0, 0.0f);
-    t.end();
+    glVertex2f((float)x0, (float)y1);
+    glVertex2f((float)x1, (float)y1);
+    glVertex2f((float)x1, (float)y0);
+    glVertex2f((float)x0, (float)y0);
+    glEnd();
     glDisable(GL_BLEND);
 }
 
@@ -171,7 +172,7 @@ void Screen::drawImage(int x, int y, int u, int v, int w, int h) {
     t.end();
 }
 
-void Screen::keyPressed(char eventCharacter, int eventKey) {float vScale = 1.0f / 256.0f;
+void Screen::keyPressed(unsigned int cp, int eventKey) {float vScale = 1.0f / 256.0f;
     // no implementation
 }
 

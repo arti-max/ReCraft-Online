@@ -5,7 +5,7 @@
 class CalmLiquidTile : public LiquidTile {
 public:
     CalmLiquidTile(int id, LiquidType liquidType);
-    ~CalmLiquidTile();
+    ~CalmLiquidTile() = default;
     bool isCalmLiquid() override;
     void tick(Level* level, int x, int y, int z, Random* random) override;
     void neighborChanged(Level* level, int x, int y, int z, int type) override;

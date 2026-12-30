@@ -1,4 +1,4 @@
-#include "player/Player.hpp"
+#include "Entity.hpp"
 #include "level/tile/Tile.hpp"
 #include "player/Inventory.hpp"
 #include "Data.hpp"
@@ -6,8 +6,8 @@
 
 #include <algorithm>
 
-Inventory::Inventory(Player* p) {
-    this->player = p;
+Inventory::Inventory(Entity* p) {
+    this->entity = p;
     this->slots.resize(9);
     this->count.resize(9);
     this->popTime.resize(9);
