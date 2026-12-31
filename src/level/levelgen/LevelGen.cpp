@@ -6,6 +6,10 @@
 #include <iostream>
 #include <algorithm>
 
+#ifndef CC_SERVER
+#include "CrossCraft.hpp"
+#endif
+
 #define SAFE_DIV(val, max_val) ((max_val) > 1 ? ((val) * 100 / ((max_val) - 1)) : 100)
 
 LevelGen::LevelGen(LevelLoaderListener* listener) : listener(listener), random() {}
@@ -56,6 +60,9 @@ void LevelGen::generateLevel(Level* level, const char* username, int w, int h, i
 
     listener->levelLoadUpdate("Done");
     listener->levelLoadProgress(100);
+#ifndef CC_SERVER
+    ((CrossCraft*)(this->listener))->progressbar->complete();
+#endif
 }
 
 void LevelGen::raise(std::vector<int>& map) {

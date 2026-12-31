@@ -1,4 +1,6 @@
 #include "Progressbar.hpp"
+#include "GLFW/glfw3.h"
+#include "Logger.hpp"
 #include "emscripten/emscripten.h"
 #include "render/Textures.hpp"
 #include "render/Tessellator.hpp"
@@ -41,7 +43,15 @@ void Progressbar::updateProgressState(int progress) {
     if (std::abs(progress - this->lastProgress) < 2 && progress != 100 && progress != 0) {
         return;
     }
+
     this->lastProgress = progress;
+    // Logger::logf(PREFIX_DEBUG, "Progress update: %s, %i\n", this->status.c_str(), this->lastProgress);
+
+    this->render();
+    glfwSwapBuffers(CrossCraft::instance->window);
+#ifdef __EMSCRIPTEN__
+    emscripten_sleep(1);
+#endif 
 }
 
 void Progressbar::render() {

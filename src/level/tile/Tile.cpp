@@ -17,7 +17,9 @@
 #include "level/tile/FlowerTile.hpp"
 #include "level/tile/MushroomTile.hpp"
 
+#ifndef CC_SERVER
 #include "particle/TileParticle.hpp"
+#endif
 #include "sound/SoundType.hpp"
 
 std::array<Tile*, 256> Tile::tiles = {nullptr};

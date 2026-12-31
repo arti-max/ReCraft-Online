@@ -14,7 +14,7 @@ class Server;
 
 class Heartbeat {
 private:
-    std::string serverUrl = "https://crosscraftweb.ddns.net/heartbeat.jsp";
+    std::string serverUrl = "https://recraft-online.fun/heartbeat.jsp";
     Server* server;
     std::string lastUrl;
 

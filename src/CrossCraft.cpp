@@ -1389,9 +1389,9 @@ void CrossCraft::levelLoadUpdate(const char* status) {
 
 void CrossCraft::levelLoadProgress(int progress) {
     this->progressbar->updateProgressState(progress);
-    if (progress >= 100) {
-        this->progressbar->complete();
-    }
+    // if (progress >= 100) {
+    //     this->progressbar->complete();
+    // }
 }
 
 bool CrossCraft::loadLevel(const char username[], int levelid) {

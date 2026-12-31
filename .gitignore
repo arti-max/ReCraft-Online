@@ -1,5 +1,6 @@
 build/
 build-server/
+build-win/
 backups/
 old/
 test_spam.py
